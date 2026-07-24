@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_433.1325800.2019_«Огнезащита стальных конструкций. Правила производства работ.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:40:37",
+ "totalPages": 20,
+ "pages": {
+  "17": {
+   "width": 595.44,
+   "height": 841.68
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 17,
+   "bbox": [
+    246.98,
+    227.17,
+    535.18,
+    261.63
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

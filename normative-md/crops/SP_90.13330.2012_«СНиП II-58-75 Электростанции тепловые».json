@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_90.13330.2012_«СНиП II-58-75 Электростанции тепловые».pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 14:14:40",
+ "totalPages": 78,
+ "pages": {
+  "75": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 75,
+   "bbox": [
+    272.69,
+    278.16,
+    354.07,
+    288.8
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

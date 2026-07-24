@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_442.1325800.2019_«Здания и сооружения. Оценка класса сейсмостойкости».pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:40:52",
+ "totalPages": 18,
+ "pages": {
+  "16": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [],
+ "pictures": [
+  {
+   "n": 1,
+   "page": 16,
+   "bbox": [
+    97.52,
+    169.84,
+    541.89,
+    665.55
+   ]
+  }
+ ],
+ "counts": {
+  "formulaStubsMd": 0,
+  "imageStubsMd": 1
+ },
+ "warnings": []
+}

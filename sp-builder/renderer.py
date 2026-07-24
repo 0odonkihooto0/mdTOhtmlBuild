@@ -121,10 +121,11 @@ h4.subhead{font-size:14.5px;font-weight:650;margin:20px 0 10px;color:var(--accen
   font-weight:600;letter-spacing:.02em}
 .clause .cnum a{color:var(--accent)}
 .clause .cnum a:hover{text-decoration:none;color:var(--accent-ink)}
-.acopy{position:absolute;left:-26px;top:0;width:22px;height:22px;border:none;cursor:pointer;
+.acopy,.aquote{position:absolute;left:-26px;top:0;width:22px;height:22px;border:none;cursor:pointer;
   background:transparent;color:var(--muted);font-size:13px;opacity:0;border-radius:var(--r-2)}
-.clause:hover .acopy{opacity:1}
-.acopy:hover{color:var(--accent-ink);background:var(--accent-soft)}
+.aquote{top:24px;font-size:11px}
+.clause:hover .acopy,.clause:hover .aquote{opacity:1}
+.acopy:hover,.aquote:hover{color:var(--accent-ink);background:var(--accent-soft)}
 .clause.flash{background:var(--accent-soft);transition:background 1.2s}
 p.bp{margin:0 0 12px;font-size:14.5px}
 ul.cl{margin:2px 0 14px 84px;font-size:14.2px}
@@ -132,6 +133,9 @@ ul.cl li{margin:0 0 7px;padding-left:2px}
 figure.fig{margin:20px 0;border:1px solid var(--border);border-radius:var(--r-3);
   overflow:hidden;box-shadow:var(--shadow-1);background:#fff}
 figure.fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+figure.formula{margin:14px 0;border:1px solid var(--border);border-radius:var(--r-3);
+  background:#fff;padding:10px 16px;overflow-x:auto}
+figure.formula img{display:block;max-width:100%;height:auto}
 .img-missing{background:var(--inset);border:1px dashed var(--border);border-radius:var(--r-3);
   padding:14px 18px;margin:16px 0;font-size:13px;color:var(--muted)}
 figure.tbl{margin:20px 0;overflow-x:auto;border:1px solid var(--border);
@@ -179,6 +183,18 @@ details.docinfo{margin:16px 0;font-size:13px}
 details.docinfo summary{cursor:pointer;color:var(--muted);font-size:13px}
 details.docinfo .body{padding:12px 0 0;color:var(--muted)}
 details.docinfo .body p{margin-bottom:8px}
+.cursec{font-family:var(--font-mono);font-size:11.5px;color:var(--accent-ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw;flex:none}
+#totop{position:fixed;right:18px;bottom:18px;z-index:52;width:38px;height:38px;
+  border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--ink);
+  cursor:pointer;box-shadow:var(--shadow-2);display:none;font-size:16px;line-height:1}
+#totop.show{display:block}
+#totop:hover{background:var(--accent-soft);color:var(--accent-ink)}
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.78);display:none;
+  align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px;padding:12px}
+figure.fig img,figure.formula img{cursor:zoom-in}
 @media (max-width:960px){
   .layout{grid-template-columns:1fr}
   .toc{position:fixed;left:0;top:55px;bottom:0;width:min(320px,86vw);background:var(--bg);
@@ -190,10 +206,12 @@ details.docinfo .body p{margin-bottom:8px}
   .clause{padding-left:0;padding-top:20px}
   .clause .cnum{top:0}
   .acopy{left:auto;right:0;opacity:.5}
+  .aquote{left:auto;right:26px;top:0;opacity:.5}
+  .cursec{display:none}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,#search,#sres,.cta,.related{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -211,7 +229,7 @@ JS = r"""
   tbtn.addEventListener('click',function(){
     var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',cur);
-    try{localStorage.setItem('komplid-theme',cur)}catch(e){}
+    try{localStorage.setItem('komplid_theme',cur)}catch(e){}
   });
   // Прогресс чтения
   var bar=document.getElementById('progress');
@@ -252,11 +270,19 @@ JS = r"""
   // (ветки, раскрытые вручную, не сворачиваем)
   var links={},heads=document.querySelectorAll('.sec[id],.subsec[id]');
   toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var cursec=document.getElementById('curSec');
   var active=null;
   function setActive(a){
     if(active===a)return;
     if(active)active.classList.remove('active');
     a.classList.add('active');active=a;
+    if(cursec){
+      // textContent склеивает «8Название» — вернуть пробел после номера
+      var nn=a.querySelector('.num');
+      cursec.textContent=nn
+        ?nn.textContent+' '+a.textContent.slice(nn.textContent.length)
+        :a.textContent;
+    }
     toc.querySelectorAll('ul.sub:not([hidden])').forEach(function(u){
       if(u.dataset.manual==='1')return;
       if(u.contains(a))return;
@@ -357,14 +383,72 @@ JS = r"""
     res.appendChild(frag);
   }
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  // Цитата пункта: «СП …, п. N: текст» + ссылка — для писем и предписаний
+  var DES=(document.querySelector('.doc-head')||document.body).getAttribute('data-n')||'';
+  function toClipboard(s,b,orig){
+    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject())
+      .catch(function(){var i=document.createElement('textarea');i.value=s;
+        document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();})
+      .finally(function(){b.textContent='✓';setTimeout(function(){b.textContent=orig},1200)});
+  }
+  document.querySelectorAll('.aquote').forEach(function(b){
+    b.addEventListener('click',function(){
+      var cl=b.closest('.clause'),ct=cl&&cl.querySelector('.ctext');
+      var txt=(ct?ct.textContent:'').replace(/\s+/g,' ').trim();
+      var url=location.origin+location.pathname+'#'+b.getAttribute('data-id');
+      toClipboard(DES+', п. '+b.getAttribute('data-n')+': «'+txt+'»\n'+url,b,'❝');
+    });
+  });
+  // Лайтбокс: клик по рисунку или формуле — увеличение
+  var lb=document.createElement('div');lb.id='lightbox';
+  var lbi=document.createElement('img');lbi.alt='';lb.appendChild(lbi);
+  document.body.appendChild(lb);
+  document.addEventListener('click',function(e){
+    if(lb.classList.contains('open')){lb.classList.remove('open');return}
+    var im=e.target.closest&&e.target.closest('figure.fig img,figure.formula img');
+    if(im){lbi.src=im.getAttribute('src');lb.classList.add('open')}
+  });
+  // Кнопка «Наверх»
+  var totop=document.createElement('button');
+  totop.id='totop';totop.title='Наверх';totop.textContent='↑';
+  document.body.appendChild(totop);
+  totop.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+  addEventListener('scroll',function(){
+    totop.classList.toggle('show',document.documentElement.scrollTop>600);
+  },{passive:true});
+  // Хоткеи: «/» — поиск, Esc — закрыть лайтбокс/оглавление
+  addEventListener('keydown',function(e){
+    var tag=(document.activeElement||{}).tagName||'';
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(tag)){
+      e.preventDefault();
+      if(innerWidth<=960)toc.classList.add('open');
+      input.focus();
+    }else if(e.key==='Escape'){
+      lb.classList.remove('open');toc.classList.remove('open');
+      if(document.activeElement===input)input.blur();
+    }
+  });
 })();
 """
 
+# Тема: авто по системной (и следим за её сменой), пока пользователь не выбрал
+# сам. Ключ komplid_theme — общий с маркетинг-сайтом (src/lib/theme.ts):
+# выбор темы синхронизируется между сайтом и страницами СП.
 THEME_BOOT = (
-    "(function(){try{var t=localStorage.getItem('komplid-theme')||"
-    "(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');"
-    "document.documentElement.setAttribute('data-theme',t)}catch(e){}})();"
+    "(function(){try{"
+    "var mq=matchMedia('(prefers-color-scheme: dark)');"
+    "function sys(){return mq.matches?'dark':'light'}"
+    "var saved=localStorage.getItem('komplid_theme');"
+    "document.documentElement.setAttribute('data-theme',saved||sys());"
+    "if(mq.addEventListener)mq.addEventListener('change',function(){"
+    "if(!localStorage.getItem('komplid_theme'))"
+    "document.documentElement.setAttribute('data-theme',sys())});"
+    "}catch(e){}})();"
 )
+
+# базовый URL публикации: кросс-ссылки и canonical указывают на komplid.ru
+# с первого дня (публичный контракт из docs/01-SP-PAGES-PLAN.md §3, §7)
+SITE_BASE = "https://komplid.ru"
 
 STD_RE = re.compile(r"(СП|ГОСТ Р|ГОСТ|СНиП|СанПиН)\s?(\d[\d.]*(?:[-–][\d.]+)*)")
 BIBREF_RE = re.compile(r"\[(\d{1,2})\]")
@@ -375,11 +459,13 @@ SECTION_MENTION_RE = re.compile(r"(раздел[еауом]{0,2}\s+)(\d{1,2})(?!
 class Renderer:
     def __init__(self, doc: dict, overlay: dict | None = None,
                  registry: dict | None = None,
-                 images: dict[int, str] | None = None):
+                 images: dict[int, str] | None = None,
+                 formulas: dict[int, str] | None = None):
         self.doc = doc
         self.ov = overlay or {}
         self.registry = registry or {}
         self.images = images or {}
+        self.formulas = formulas or {}
         meta = doc["meta"]
         self.designation = meta.get("designation", "")
         self.slug = meta.get("slug", "")
@@ -428,7 +514,7 @@ class Renderer:
             if full.startswith("СП ") and not full.startswith(self.designation):
                 entry = self._registry_lookup(full.split(",")[0])
                 if entry and entry.get("published") and entry.get("slug") != self.slug:
-                    return (f'<a class="std" href="{entry["slug"]}.html">{label}</a>' + trail)
+                    return (f'<a class="std" href="/normativ/{entry["slug"]}">{label}</a>' + trail)
             return f'<span class="std">{label}</span>{trail}'
         esc = STD_RE.sub(std, esc)
 
@@ -465,12 +551,21 @@ class Renderer:
                 out.append(self._table(b))
             elif t == "image":
                 out.append(self._image(b))
-            elif t == "formula-missing":
-                out.append('<div class="img-missing">Формула из оригинального документа '
-                           'не распознана при конвертации. Сверьтесь с '
-                           '<a href="https://minstroyrf.gov.ru/" rel="noopener">официальным '
-                           'изданием</a>.</div>')
+            elif t == "formula":
+                out.append(self._formula(b))
         return "\n".join(out)
+
+    def _formula(self, b: dict) -> str:
+        src = self.formulas.get(b["n"])
+        if src:
+            # номер формулы «(N.M)» входит в вырезку — bbox покрывает всю строку
+            return (f'<figure class="formula"><img src="{H.escape(src)}" loading="lazy" '
+                    f'alt="Формула из оригинального издания '
+                    f'{H.escape(self.designation)}"></figure>')
+        return ('<div class="img-missing">Формула из оригинального документа '
+                'не распознана при конвертации. Сверьтесь с '
+                '<a href="https://minstroyrf.gov.ru/" rel="noopener">официальным '
+                'изданием</a>.</div>')
 
     def _image(self, b: dict) -> str:
         src = self.images.get(b["n"])
@@ -487,6 +582,8 @@ class Renderer:
         return (
             f'<div class="clause" id="{cid}" data-s data-n="{num}">'
             f'<button class="acopy" data-id="{cid}" title="Скопировать ссылку на пункт {num}">⧉</button>'
+            f'<button class="aquote" data-id="{cid}" data-n="{num}" '
+            f'title="Скопировать текст пункта {num} с ссылкой">❝</button>'
             f'<span class="cnum"><a href="#{cid}" title="Пункт {num}">{num}</a></span>'
             f'<div class="ctext">{self.enrich(b["text"])}</div></div>'
         )
@@ -646,10 +743,15 @@ class Renderer:
                 f'<a href="{H.escape(c["href"])}" rel="nofollow">{H.escape(c.get("label", "Подробнее →"))}</a></aside>')
 
     # ── head: SEO/JSON-LD ─────────────────────────────────────────────────────
+    def _canonical(self) -> str:
+        """Канонический URL: оверлей может переопределить, иначе — контрактный."""
+        return (self.ov.get("seo", {}).get("canonical")
+                or f"{SITE_BASE}/normativ/{self.slug}")
+
     def json_ld(self) -> str:
         meta = self.doc["meta"]
         seo = self.ov.get("seo", {})
-        canonical = seo.get("canonical", "")
+        canonical = self._canonical()
         approval = meta.get("approval") or {}
         scripts = []
         article = {
@@ -704,7 +806,7 @@ class Renderer:
         title = seo.get("title") or (
             f"{self.designation} «{meta.get('title', '')}» — текст с навигацией и поиском")
         description = seo.get("description", "")
-        canonical = seo.get("canonical", "")
+        canonical = self._canonical()
 
         badges = []
         state = status.get("state")
@@ -762,6 +864,7 @@ class Renderer:
             head_meta.append(f'<meta property="og:description" content="{H.escape(description)}">')
         head_meta.append('<meta property="og:type" content="article">')
         head_meta.append('<meta property="og:locale" content="ru_RU">')
+        head_meta.append(f'<meta property="og:url" content="{H.escape(canonical)}">')
 
         return f"""<!doctype html>
 <html lang="ru" data-theme="light">
@@ -777,6 +880,7 @@ class Renderer:
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
   <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · {H.escape(self.designation)}</nav>
   <span class="spacer"></span>
+  <span class="cursec" id="curSec"></span>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">

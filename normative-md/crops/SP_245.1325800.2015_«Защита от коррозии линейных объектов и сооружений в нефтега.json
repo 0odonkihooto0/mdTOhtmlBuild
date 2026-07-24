@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_245.1325800.2015_«Защита от коррозии линейных объектов и сооружений в нефтега.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:47:38",
+ "totalPages": 48,
+ "pages": {
+  "36": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 36,
+   "bbox": [
+    269.93,
+    693.03,
+    407.89,
+    708.17
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

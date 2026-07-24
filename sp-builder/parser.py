@@ -191,6 +191,7 @@ class SpParser:
         expected_section = 1
         pending_num: str | None = None      # «3.53» из вырожденного заголовка
         img_counter = 0                     # сквозная нумерация image-стабов
+        fml_counter = 0                     # сквозная нумерация formula-стабов
 
         def content_target() -> list:
             """Куда класть контент-блоки в текущем состоянии."""
@@ -362,19 +363,23 @@ class SpParser:
             text = blk["text"].strip()
             if not text:
                 continue
-            # стаб потерянной Docling'ом картинки → image-блок (позиция сохраняется)
+            # стаб потерянной Docling'ом картинки → image-блок (позиция сохраняется).
+            # Счётчик сквозной по ВСЕМ стабам md (включая преамбулу/оглавление) —
+            # это контракт нумерации с сайдкаром вырезок (formula_crops.py)
             if "<!-- image -->" in text:
                 text = text.replace("<!-- image -->", "").strip()
+                img_counter += 1
                 if state not in ("preamble", "toc", "trailing"):
-                    img_counter += 1
                     content_target().append({"t": "image", "n": img_counter})
                 if not text:
                     continue
-            # стаб нераспознанной формулы → честная плашка вместо утечки комментария
+            # стаб нераспознанной формулы → formula-блок: вырезка из PDF по
+            # сайдкару, при её отсутствии рендерер ставит честную плашку
             if "<!-- formula-not-decoded -->" in text:
                 text = text.replace("<!-- formula-not-decoded -->", "").strip()
+                fml_counter += 1
                 if state not in ("preamble", "toc", "trailing"):
-                    content_target().append({"t": "formula-missing"})
+                    content_target().append({"t": "formula", "n": fml_counter})
                 if not text:
                     continue
             if state in ("preamble", "toc"):

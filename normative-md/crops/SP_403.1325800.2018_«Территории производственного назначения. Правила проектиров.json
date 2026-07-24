@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_403.1325800.2018_«Территории производственного назначения. Правила проектиров.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:51:41",
+ "totalPages": 41,
+ "pages": {
+  "29": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 29,
+   "bbox": [
+    282.53,
+    232.65,
+    535.78,
+    243.29
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

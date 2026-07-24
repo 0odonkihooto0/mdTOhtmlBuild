@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_462.1325800.2019_«Здания автовокзалов. Правила проектирования».pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:44:53",
+ "totalPages": 35,
+ "pages": {
+  "23": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 23,
+   "bbox": [
+    294.53,
+    311.55,
+    556.45,
+    324.36
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

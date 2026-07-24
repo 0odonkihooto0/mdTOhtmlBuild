@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from cleanup import clean_lines  # noqa: E402
+from formula_crops import load_sidecar, resolve_crops  # noqa: E402
 from parser import parse_file, designation_to_slug  # noqa: E402
 from pdf_images import resolve_images  # noqa: E402
 from renderer import Renderer  # noqa: E402
@@ -143,6 +144,33 @@ def audit_coverage(src_lines: list[str], html_text: str, meta: dict) -> list[str
 
 # ── Сборка одного документа ──────────────────────────────────────────────────
 
+def _image_block_ns(doc: dict) -> list[int]:
+    """Сквозные номера image-блоков в порядке документа.
+
+    Нумерация стабов сквозная по всему md (контракт с сайдкаром), но стабы
+    преамбулы/оглавления блоков не порождают (parser.py) — для легаси-пути
+    i-й блок должен получить i-й извлечённый растр, как до сайдкаров.
+    """
+    ns: list[int] = []
+
+    def walk(blocks: list) -> None:
+        for b in blocks:
+            if b.get("t") == "image":
+                ns.append(b["n"])
+
+    walk(doc.get("intro") or [])
+    for s in doc["sections"]:
+        walk(s["blocks"])
+        for sub in s["subs"]:
+            walk(sub["blocks"])
+    for a in doc["appendices"]:
+        walk(a["blocks"])
+        for sub in a["subs"]:
+            walk(sub["blocks"])
+    walk(doc.get("trailing") or [])
+    return ns
+
+
 def build_one(md_path: Path, out_dir: Path, *, dump_json: bool = False,
               strict: bool = False, verbose: bool = False,
               pdf_dir: Path | None = None, quiet: bool = False,
@@ -171,12 +199,23 @@ def build_one(md_path: Path, out_dir: Path, *, dump_json: bool = False,
     else:
         log(f"[!] оверлей {overlay_path.name} не найден — генерирую без TL;DR/FAQ/статуса")
 
-    # восстановление картинок из исходного PDF (если есть)
-    images = resolve_images(md_path, pdf_dir, out_dir, slug, q["imageStubs"])
-    if images:
-        log(f"[i] картинки из PDF: {len(images)}/{q['imageStubs']}")
+    # вырезки по координатам сайдкара (точный путь) либо легаси-извлечение растров
+    formulas: dict[int, str] = {}
+    sidecar = load_sidecar(md_path)
+    if sidecar is not None:
+        formulas, images = resolve_crops(md_path, pdf_dir, out_dir, slug,
+                                         q["formulaStubs"], q["imageStubs"], sidecar)
+        log(f"[i] вырезки из PDF: формулы {len(formulas)}/{q['formulaStubs']}, "
+            f"картинки {len(images)}/{q['imageStubs']}")
+    else:
+        raw_map = resolve_images(md_path, pdf_dir, out_dir, slug, q["imageStubs"])
+        body_ns = _image_block_ns(doc)
+        images = {n: raw_map[i + 1] for i, n in enumerate(body_ns)
+                  if (i + 1) in raw_map}
+        if images:
+            log(f"[i] картинки из PDF: {len(images)}/{q['imageStubs']}")
 
-    html = Renderer(doc, overlay, registry, images).render()
+    html = Renderer(doc, overlay, registry, images, formulas).render()
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{slug}.html"
     out_path.write_text(html, encoding="utf-8")
@@ -202,11 +241,12 @@ def build_one(md_path: Path, out_dir: Path, *, dump_json: bool = False,
     elif size > SIZE_WARN:
         status = "warn"
         log(f"[!] размер превышает бюджет {SIZE_WARN / 1_000_000:.1f} МБ — проверь CWV")
-    if q["formulaStubs"] > 0 or (q["imageStubs"] - len(images)) > 0 or lost:
+    if ((q["formulaStubs"] - len(formulas)) > 0
+            or (q["imageStubs"] - len(images)) > 0 or lost):
         status = "warn" if status == "ok" else status
     if strict and status != "ok":
         raise SystemExit(f"[x] --strict: {slug} не проходит порог качества "
-                         f"(formulaStubs={q['formulaStubs']}, "
+                         f"(formulasUnresolved={q['formulaStubs'] - len(formulas)}, "
                          f"imagesUnresolved={q['imageStubs'] - len(images)}, "
                          f"lostLines={len(lost)})")
 
@@ -219,7 +259,8 @@ def build_one(md_path: Path, out_dir: Path, *, dump_json: bool = False,
 
     return {"slug": slug, "designation": meta.get("designation", ""),
             "file": md_path.name, "status": status, "sizeKb": size // 1024,
-            "formulaStubs": q["formulaStubs"], "imageStubs": q["imageStubs"],
+            "formulaStubs": q["formulaStubs"], "formulasResolved": len(formulas),
+            "imageStubs": q["imageStubs"],
             "imagesResolved": len(images), "lostLines": len(lost),
             "sections": len(doc["sections"]), "glossary": len(doc["glossary"])}
 
@@ -257,8 +298,9 @@ def build_all(in_dir: Path, out_dir: Path, *, pdf_dir: Path | None,
         extra = ""
         if r["status"] == "warn":
             bits = []
-            if r.get("formulaStubs"):
-                bits.append(f"формулы:{r['formulaStubs']}")
+            f_unres = r.get("formulaStubs", 0) - r.get("formulasResolved", 0)
+            if f_unres > 0:
+                bits.append(f"формулы:{f_unres}")
             unres = r.get("imageStubs", 0) - r.get("imagesResolved", 0)
             if unres > 0:
                 bits.append(f"картинки без PDF:{unres}")

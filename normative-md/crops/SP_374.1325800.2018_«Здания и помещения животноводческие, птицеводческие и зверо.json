@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_374.1325800.2018_«Здания и помещения животноводческие, птицеводческие и зверо.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 14:01:46",
+ "totalPages": 57,
+ "pages": {
+  "50": {
+   "width": 594.96,
+   "height": 842.04
+  }
+ },
+ "formulas": [],
+ "pictures": [
+  {
+   "n": 1,
+   "page": 50,
+   "bbox": [
+    222.2,
+    340.98,
+    414.87,
+    353.53
+   ]
+  }
+ ],
+ "counts": {
+  "formulaStubsMd": 0,
+  "imageStubsMd": 1
+ },
+ "warnings": []
+}

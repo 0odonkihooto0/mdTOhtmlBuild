@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_464.1325800.2019_«Здания торгово-развлекательных комплексов. Правила проектир.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:42:06",
+ "totalPages": 39,
+ "pages": {
+  "28": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 28,
+   "bbox": [
+    269.09,
+    230.76,
+    548.77,
+    243.57
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

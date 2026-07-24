@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_490.1325800.2020_«Аэродромы. Правила производства работ».pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 15:19:56",
+ "totalPages": 178,
+ "pages": {
+  "52": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 52,
+   "bbox": [
+    254.69,
+    405.16,
+    518.77,
+    417.25
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

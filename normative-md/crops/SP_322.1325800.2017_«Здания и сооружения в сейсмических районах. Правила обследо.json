@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_322.1325800.2017_«Здания и сооружения в сейсмических районах. Правила обследо.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 12:50:52",
+ "totalPages": 44,
+ "pages": {
+  "20": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 20,
+   "bbox": [
+    280.37,
+    612.96,
+    396.46,
+    639.89
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}

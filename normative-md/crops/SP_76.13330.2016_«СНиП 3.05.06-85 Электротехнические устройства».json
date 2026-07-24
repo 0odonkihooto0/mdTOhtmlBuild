@@ -1,0 +1,44 @@
+{
+ "sourcePdf": "SP_76.13330.2016_«СНиП 3.05.06-85 Электротехнические устройства».pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 14:56:29",
+ "totalPages": 89,
+ "pages": {
+  "72": {
+   "width": 595.32,
+   "height": 842.04
+  },
+  "89": {
+   "width": 595.32,
+   "height": 842.04
+  }
+ },
+ "formulas": [],
+ "pictures": [
+  {
+   "n": 1,
+   "page": 72,
+   "bbox": [
+    334.64,
+    738.67,
+    376.66,
+    762.2
+   ]
+  },
+  {
+   "n": 2,
+   "page": 89,
+   "bbox": [
+    245.4,
+    374.58,
+    367.4,
+    429.82
+   ]
+  }
+ ],
+ "counts": {
+  "formulaStubsMd": 0,
+  "imageStubsMd": 2
+ },
+ "warnings": []
+}

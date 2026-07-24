@@ -1,0 +1,30 @@
+{
+ "sourcePdf": "SP_58.13330.2019_«СНиП 33-01-2003 Гидротехнические сооружения. Основные полож.pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-07-24 13:00:54",
+ "totalPages": 74,
+ "pages": {
+  "43": {
+   "width": 595.32,
+   "height": 842.04
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 43,
+   "bbox": [
+    330.67,
+    178.03,
+    542.29,
+    204.96
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 1,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}
