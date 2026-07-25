@@ -8,26 +8,37 @@
 
 | Папка | Что это |
 |---|---|
-| `docs/` | Стратегия и планы внедрения: [00 — стратегия SEO/AEO/GEO + blindspot-реестр](docs/00-STRATEGY-SEO-AEO-GEO.md) · [01 — СП-страницы](docs/01-SP-PAGES-PLAN.md) · [02 — калькуляторы](docs/02-CALCULATORS-PLAN.md) |
-| `normative-md/` | Корпус: 323 СП в markdown (конвертация Docling из PDF) + логи и манифест конвертации |
+| `docs/` | Стратегия и планы: [00 — стратегия SEO/AEO/GEO + blindspot-реестр](docs/00-STRATEGY-SEO-AEO-GEO.md) · [01 — СП-страницы](docs/01-SP-PAGES-PLAN.md) · [02 — калькуляторы](docs/02-CALCULATORS-PLAN.md) · **[03 — пайплайн корпуса и правила правок](docs/03-CORPUS-PIPELINE.md)** |
+| `normative-md/` | Корпус: 323 СП в markdown + `crops/` — сайдкары с координатами формул и рисунков в исходных PDF |
 | `sp-builder/` | **Генератор** md → самодостаточный интерактивный HTML (Python 3.11, stdlib). См. [sp-builder/README.md](sp-builder/README.md) |
-| `sp-html/` | **Весь корпус: 323 готовые интерактивные страницы** + картинки (JPEG из PDF) + `build-report.json` с метриками качества. Эталон с ручным оверлеем: [СП 48.13330.2019 «Организация строительства»](sp-html/sp-48-13330-2019.html). Упоминания других СП в текстах — рабочие кросс-ссылки внутри папки |
-| `downloads_faufcc/` | Исходные PDF (324 шт.) — источник для восстановления картинок, выброшенных Docling'ом |
+| `tools/` | Перегон PDF через Docling (`docling_rescan.py`), гейт качества и промоут корпуса (`compare_and_promote.py`), публикация на сайт (`publish.py`) |
+| `sp-html/` | **Весь корпус: 323 готовые интерактивные страницы** + картинки и вырезки формул + `build-report.json` с метриками качества. Эталон с ручным оверлеем: [СП 48.13330.2019 «Организация строительства»](sp-html/sp-48-13330-2019.html) |
+| `downloads_faufcc/` | Исходные PDF (324 шт.) — источник вырезок формул и рисунков |
 | `pdf-to-html/` | Ранний прототип конвертера (PDF-пайплайн, две темы). Дизайн-токены переехали в sp-builder |
 
 ## Быстрый старт
 
 ```bash
 # один документ
-python3 sp-builder/build.py "normative-md/SP_48.13330.2019_«СНиП 12-01-2004 Организация строительства».md"
+python sp-builder/build.py "normative-md/SP_48.13330.2019_«СНиП 12-01-2004 Организация строительства».md"
 # → sp-html/sp-48-13330-2019.html  (открыть в браузере)
 
-# весь корпус одной командой: все .md из папки → HTML в папку
-python3 sp-builder/build.py --all -i normative-md -o output
-# → output/*.html + output/build-report.json (метрики качества по каждому документу)
+# весь корпус одной командой (~100 с): все .md из папки → HTML в папку
+python sp-builder/build.py --all -i normative-md -o sp-html
+# → sp-html/*.html + img/<slug>/* + build-report.json (метрики по каждому документу)
 
-# для восстановления картинок из PDF: pip install pymupdf (опционально)
+# опубликовать корпус на маркетинг-сайт
+python tools/publish.py --dest C:\komplid_marketing\komplid-marketing
+
+# тесты чистки глифов (зависимостей не требуют)
+cd sp-builder && python -m unittest test_cleanup
+
+# для вырезок формул и картинок из PDF: pip install pymupdf
 ```
+
+**Правки текста (глифы, мусор из PDF) не требуют перезапуска Docling** — правило
+в `sp-builder/cleanup.py` плюс пересборка корпуса. Полный цикл перегона, гейт
+качества и правила правок: [docs/03-CORPUS-PIPELINE.md](docs/03-CORPUS-PIPELINE.md).
 
 ## Связанные репозитории
 

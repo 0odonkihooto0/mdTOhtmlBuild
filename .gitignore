@@ -5,3 +5,6 @@ output/
 normative-md-new/
 sp-html-stage/
 tmp_chunks/
+
+# личные настройки Claude Code (общие для команды — в .claude/settings.json)
+.claude/settings.local.json

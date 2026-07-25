@@ -1,0 +1,30 @@
+name: tests
+
+# Только юнит-тесты генератора. Сборка корпуса и деплой — вручную с локальной
+# машины: репозиторий тяжёлый (PDF и картинки), а публикация на сайт требует
+# сверки метрик качества человеком.
+on:
+  push:
+    paths:
+      - 'sp-builder/**'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - 'sp-builder/**'
+  workflow_dispatch:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # без blob-фильтра и sparse-checkout клон тянул бы сотни МБ корпуса
+          filter: blob:none
+          sparse-checkout: sp-builder
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Тесты чистки глифов
+        working-directory: sp-builder
+        run: python -m unittest discover -p 'test_*.py' -v
