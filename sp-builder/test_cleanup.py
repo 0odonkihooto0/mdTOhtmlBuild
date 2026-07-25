@@ -61,5 +61,37 @@ class TestMathAndMisc(unittest.TestCase):
         self.assertEqual(clean_lines("Т а б л и ц а  5"), ["Таблица 5"])
 
 
+class TestDoclingArtifacts(unittest.TestCase):
+    def test_markdown_escapes_removed(self):
+        self.assertEqual(clean_text(r"R\_bt и \[10\]"), "R_bt и [10]")
+
+    def test_rule_lines_dropped(self):
+        # черта над сноской и точки-лидеры оглавления
+        self.assertEqual(clean_lines("текст\n" + r"\_" * 15 + "\n....... 7\nещё"),
+                         ["текст", "ещё"])
+
+    def test_english_title_dropped_only_in_head(self):
+        doc = ("## ЗДАНИЯ ЖИЛЫЕ\n"
+               "Landing sites. Design rules\n"
+               "## 1 Область применения\n"
+               "значение R sw, определяемое по FATO\n")
+        out = clean_lines(doc)
+        self.assertNotIn("Landing sites. Design rules", out)
+        # латиница в теле документа — это обозначения, её трогать нельзя
+        self.assertIn("значение R sw, определяемое по FATO", out)
+
+    def test_english_heading_dropped_after_preamble_item(self):
+        # «## 6 ВВЕДЕН ВПЕРВЫЕ» — пункт преамбулы, а не начало разделов:
+        # граница титульной части по нему определяется неверно, поэтому
+        # латинский заголовок отбрасывается независимо от позиции
+        doc = ("## 6 ВВЕДЕН ВПЕРВЫЕ\n"
+               "## КАМЕННЫЕ КОНСТРУКЦИИ Методы усиления\n"
+               "## Masonry and reinforced masonry structures Methods of strengthening\n")
+        out = clean_lines(doc)
+        self.assertNotIn("## Masonry and reinforced masonry structures "
+                         "Methods of strengthening", out)
+        self.assertIn("## КАМЕННЫЕ КОНСТРУКЦИИ Методы усиления", out)
+
+
 if __name__ == "__main__":
     unittest.main()

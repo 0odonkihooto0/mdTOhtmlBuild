@@ -450,7 +450,9 @@ THEME_BOOT = (
 # с первого дня (публичный контракт из docs/01-SP-PAGES-PLAN.md §3, §7)
 SITE_BASE = "https://komplid.ru"
 
-STD_RE = re.compile(r"(СП|ГОСТ Р|ГОСТ|СНиП|СанПиН)\s?(\d[\d.]*(?:[-–][\d.]+)*)")
+# обозначения бывают составными через слэш: «СанПиН 2.3/2.4.3590-20»
+STD_RE = re.compile(
+    r"(СП|ГОСТ Р|ГОСТ|СНиП|СанПиН)\s?(\d[\d.]*(?:/\d[\d.]*)*(?:[-–][\d.]+)*)")
 BIBREF_RE = re.compile(r"\[(\d{1,2})\]")
 APPENDIX_MENTION_RE = re.compile(r"(приложени[еиюя][хм]?\s+)([А-Я])(?![а-яА-Я])")
 SECTION_MENTION_RE = re.compile(r"(раздел[еауом]{0,2}\s+)(\d{1,2})(?![.\d])")

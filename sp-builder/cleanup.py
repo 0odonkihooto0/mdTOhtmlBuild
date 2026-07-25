@@ -103,6 +103,23 @@ _SPACED_WORDS = ["Таблица", "Примечание", "Примечания
 # Отдельно стоящие номера страниц и римские цифры колонтитулов
 _PAGE_NUM_RE = re.compile(r"^\s*(?:\d{1,3}|[IVXLC]{1,5})\s*$")
 
+# Docling экранирует спецсимволы markdown: «R\_bt» вместо «R_bt».
+# Экранирование в тексте не рендерится, а протекает в вывод как есть.
+_MD_ESCAPE_RE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|~>])")
+
+# Типографские разделители из PDF: черта над сноской, линия для подписи,
+# точки-лидеры оглавления. Содержания не несут.
+_RULE_LINE_RE = re.compile(r"^[\s_.]{3,}\d{0,4}\s*$")
+
+# Английский перевод названия с титульного листа («Landing sites. Design rules»):
+# в русскоязычном документе он лишний. Отбрасываем в титульной части и в любом
+# заголовке — целиком латинский заголовок в русском СП всегда перевод названия.
+# В обычных строках тела латиницу не трогаем: там формулы и обозначения
+# (FATO, IFC, R sw), а граница титульной части ненадёжна — в преамбуле
+# встречаются нумерованные пункты вида «## 6 ВВЕДЕН ВПЕРВЫЕ».
+_LATIN_TITLE_RE = re.compile(r"[A-Za-z][A-Za-z0-9 ,.\-()'’:;/&]{9,128}$")
+_SECTION_START_RE = re.compile(r"##\s+\d+\s")
+
 # Плоские степени единиц: «м 3 /с» → «м³/с». Только после самих единиц измерения —
 # иначе портится обычный текст («Часть 2.» ≠ «Часть²»).
 _SUPERSCRIPT_RE = re.compile(r"(?<![а-яёa-z])(мм|см|дм|км|м)\s([23])(?![0-9.,]?\d)")
@@ -138,8 +155,8 @@ def clean_text(text: str) -> str:
     # маркер нераспознанного глифа: по определению не несёт информации,
     # а рендерится чёрным ромбом посреди текста
     text = text.replace("�", "")
-    # экранированные скобки из Docling
-    text = text.replace(r"\[", "[").replace(r"\]", "]")
+    # экранирование markdown из Docling: «\_\_\_», «R\_bt», «\[1\]»
+    text = _MD_ESCAPE_RE.sub(r"\1", text)
     # каноническая композиция: «и» + бреве → «й» (PDF отдаёт разложенную форму)
     return unicodedata.normalize("NFC", text)
 
@@ -148,6 +165,8 @@ def clean_line(line: str) -> str | None:
     """Чистка одной строки. None — строку нужно выбросить."""
     line = line.rstrip()
     if _PAGE_NUM_RE.match(line):
+        return None
+    if _RULE_LINE_RE.match(line):
         return None
     # неразрывные и двойные пробелы схлопываем ДО поиска разрядки
     # (markdown-таблицы не трогаем)
@@ -167,8 +186,16 @@ def clean_line(line: str) -> str | None:
 
 def clean_lines(text: str) -> list[str]:
     text = clean_text(text)
+    lines = text.split("\n")
+    # граница титульной части: до неё выбрасываем англоязычный перевод названия
+    head_end = next((i for i, ln in enumerate(lines)
+                     if _SECTION_START_RE.match(ln)), len(lines))
     out: list[str] = []
-    for raw in text.split("\n"):
+    for i, raw in enumerate(lines):
+        stripped = raw.strip()
+        if ((i < head_end or stripped.startswith("#"))
+                and _LATIN_TITLE_RE.fullmatch(stripped.lstrip("#").strip())):
+            continue
         line = clean_line(raw)
         if line is None:
             continue
