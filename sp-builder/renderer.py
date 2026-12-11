@@ -47,6 +47,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +86,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +211,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -450,6 +455,52 @@ THEME_BOOT = (
 # с первого дня (публичный контракт из docs/01-SP-PAGES-PLAN.md §3, §7)
 SITE_BASE = "https://komplid.ru"
 
+# Название продукта на сайте пишется кириллицей (решение владельца 17.08.2026);
+# латиница остаётся только в адресах.
+BRAND = "Комплид"
+
+# Картинка для ссылок — общая для раздела, её отдаёт сайт (src/app/normativ/opengraph-image.tsx).
+# Это адрес в мета-теге, а не ресурс страницы: сама страница по-прежнему ничего не грузит извне.
+OG_IMAGE = f"{SITE_BASE}/normativ/opengraph-image"
+
+# Призыв по умолчанию — на каждой странице корпуса. Раньше путь к продукту был только
+# у СП 48 (через оверлей), у остальных 322 документов — одна ссылка «Komplid» в подвале.
+# Заявление сверено с кодом приложения 11.12.2026; регистрация закрыта, поэтому
+# зовём в ранний доступ, а не «попробовать бесплатно».
+DEFAULT_CTA_TEXT = ("Ведёте исполнительную документацию? В «Комплид» акт скрытых работ "
+                    "создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.")
+DEFAULT_CTA_LABEL = "Получить ранний доступ →"
+TOP_CTA_LABEL = "Ранний доступ"
+
+
+def waitlist_href(slug: str, place: str) -> str:
+    """Ссылка на форму раннего доступа с меткой документа и места на странице."""
+    return (f"{SITE_BASE}/?utm_source=normativ&utm_medium=organic"
+            f"&utm_campaign={slug}&utm_content={place}#ranniy-dostup")
+
+
+def metrika_snippet(counter_id: str) -> str:
+    """Счётчик Яндекс.Метрики. Включается ТОЛЬКО флагом сборки --metrika-id.
+
+    По умолчанию страницы не грузят ничего внешнего (правило §3.9 CLAUDE.md), и счётчик
+    это правило нарушает осознанно: без него 323 страницы из 427 не видны в статистике
+    сайта вовсе. Решение включать его — за владельцем, поэтому флаг, а не константа.
+    Параметры те же, что у счётчика на остальных страницах сайта.
+    """
+    cid = "".join(ch for ch in str(counter_id) if ch.isdigit())
+    if not cid:
+        return ""
+    return (
+        '<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};'
+        'm[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,'
+        'a.parentNode.insertBefore(k,a)})(window,document,"script",'
+        f'"https://mc.yandex.ru/metrika/tag.js?id={cid}","ym");'
+        f'ym({cid},"init",{{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,'
+        'url:location.href,accurateTrackBounce:true,trackLinks:true});</script>'
+        f'<noscript><div><img src="https://mc.yandex.ru/watch/{cid}" '
+        'style="position:absolute;left:-9999px" alt=""></div></noscript>'
+    )
+
 # обозначения бывают составными через слэш: «СанПиН 2.3/2.4.3590-20»
 STD_RE = re.compile(
     r"(СП|ГОСТ Р|ГОСТ|СНиП|СанПиН)\s?(\d[\d.]*(?:/\d[\d.]*)*(?:[-–][\d.]+)*)")
@@ -459,6 +510,9 @@ SECTION_MENTION_RE = re.compile(r"(раздел[еауом]{0,2}\s+)(\d{1,2})(?!
 
 
 class Renderer:
+    # Счётчик выключен, пока сборке явно не передан номер (см. metrika_snippet)
+    metrika_id: str = ""
+
     def __init__(self, doc: dict, overlay: dict | None = None,
                  registry: dict | None = None,
                  images: dict[int, str] | None = None,
@@ -471,6 +525,9 @@ class Renderer:
         meta = doc["meta"]
         self.designation = meta.get("designation", "")
         self.slug = meta.get("slug", "")
+        # Номер счётчика Метрики; пусто — счётчика на странице нет (значение по умолчанию).
+        # Выставляется атрибутом класса из build.py по флагу --metrika-id.
+        self.metrika_id = type(self).metrika_id
         self.appendix_letters = {a["letter"]: a["id"] for a in doc["appendices"]}
         self.section_nums = {s["num"]: s["id"] for s in doc["sections"]}
         self.biblio_ns = {b["n"] for b in doc["biblio"]}
@@ -756,18 +813,28 @@ class Renderer:
         canonical = self._canonical()
         approval = meta.get("approval") or {}
         scripts = []
+        full_name = f"{self.designation} «{meta.get('title', '')}»"
+        # Legislation, а не TechArticle: свод правил — нормативный документ, и у типа
+        # есть для этого свои поля (обозначение, вид акта, кем принят, юрисдикция).
+        # Поисковику и ассистентам так понятнее, что страница — сам документ, а не статья о нём.
         article = {
-            "@context": "https://schema.org", "@type": "TechArticle",
-            "headline": f"{self.designation} «{meta.get('title', '')}»",
+            "@context": "https://schema.org", "@type": "Legislation",
+            "name": full_name,
+            "headline": full_name,
+            "legislationIdentifier": self.designation,
+            "legislationType": "Свод правил",
+            "legislationJurisdiction": "RU",
+            "legislationDate": approval.get("date"),
+            "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"},
             "inLanguage": "ru",
             "about": "Свод правил (строительные нормы Российской Федерации)",
             "isBasedOn": "https://minstroyrf.gov.ru/",
             "datePublished": approval.get("date"),
             "dateModified": (self.ov.get("status") or {}).get("checkedAt"),
-            "author": {"@type": "Organization", "name": "Минстрой России"},
-            "publisher": {"@type": "Organization", "name": "Komplid",
+            "publisher": {"@type": "Organization", "name": BRAND, "alternateName": "Komplid",
                           "url": "https://komplid.ru"},
         }
+        article = {k: v for k, v in article.items() if v is not None}
         if canonical:
             article["mainEntityOfPage"] = canonical
         scripts.append(article)
@@ -867,6 +934,10 @@ class Renderer:
         head_meta.append('<meta property="og:type" content="article">')
         head_meta.append('<meta property="og:locale" content="ru_RU">')
         head_meta.append(f'<meta property="og:url" content="{H.escape(canonical)}">')
+        head_meta.append(f'<meta property="og:site_name" content="{BRAND}">')
+        head_meta.append(f'<meta property="og:image" content="{OG_IMAGE}">')
+        head_meta.append('<meta property="og:image:width" content="1200">')
+        head_meta.append('<meta property="og:image:height" content="630">')
 
         return f"""<!doctype html>
 <html lang="ru" data-theme="light">
@@ -880,9 +951,10 @@ class Renderer:
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · {H.escape(self.designation)}</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">{BRAND}</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · {H.escape(self.designation)}</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="{H.escape(waitlist_href(self.slug, 'topbar'))}">{TOP_CTA_LABEL}</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -911,14 +983,16 @@ class Renderer:
 {self.render_biblio()}
 {self.render_faq()}
 {self.render_related()}
+{self._cta({"text": DEFAULT_CTA_TEXT, "href": waitlist_href(self.slug, "footer"), "label": DEFAULT_CTA_LABEL})}
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">{BRAND}</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
 </div>
 <script>{JS}</script>
+{metrika_snippet(self.metrika_id) if self.metrika_id else ""}
 </body>
 </html>
 """

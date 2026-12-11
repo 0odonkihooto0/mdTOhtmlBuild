@@ -341,7 +341,13 @@ def main() -> None:
     ap.add_argument("--verbose", action="store_true", help="подробности: потерянные строки, трейсбеки")
     ap.add_argument("--limit", type=int, default=None, help="ограничить число документов в --all")
     ap.add_argument("--scan", action="store_true", help="обновить registry.json по корпусу")
+    ap.add_argument("--metrika-id", default="",
+                    help="номер счётчика Яндекс.Метрики; без флага страницы не грузят ничего внешнего")
     args = ap.parse_args()
+
+    if args.metrika_id:
+        # Сборка идёт в одном процессе, поэтому атрибута класса достаточно
+        Renderer.metrika_id = args.metrika_id
 
     if args.scan:
         registry = scan_corpus()
