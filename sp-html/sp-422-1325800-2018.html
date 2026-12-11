@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-422-1325800-2018">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 422.1325800.2018 «Трубопроводы магистральные и промысловые для нефти и газа.»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2018-12-24", "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-422-1325800-2018"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 422.1325800.2018 «Трубопроводы магистральные и промысловые для нефти и газа.»", "headline": "СП 422.1325800.2018 «Трубопроводы магистральные и промысловые для нефти и газа.»", "legislationIdentifier": "СП 422.1325800.2018", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationDate": "2018-12-24", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2018-12-24", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-422-1325800-2018"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 422.1325800.2018", "item": "https://komplid.ru/normativ/sp-422-1325800-2018"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 422.1325800.2018</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 422.1325800.2018</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-422-1325800-2018&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -835,9 +845,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> Федеральный закон от 29 декабря 2004 г. № 190-ФЗ «Градостроительный кодекс Российской Федерации»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Федеральный закон от 10 января 2002 г. № 7-ФЗ «Об охране окружающей среды»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Федеральный закон от 3 июня 2006 г. № 74-ФЗ «Водный кодекс Российской Федерации»</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Постановление Правительства Российской Федерации от 21 июня 2010 г. № 468 «О порядке проведения строительного контроля при осуществлении строительства, реконструкции и капитального ремонта объектов капитального строительства»</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> Постановление Правительства Российской Федерации от 2 января 2015 г. № 1 «Об утверждении Положения о государственном земельном надзоре»</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> Федеральные нормы и правила в области промышленной безопасности «Требования к производству сварочных работ на опасных производственных объектах» (утверждены приказом Федеральной службы по экологическому, технологическому и атомному надзору от 14 марта 2014 г. № 102, зарегистрированным в Министерстве юстиции Российской Федерации 16 мая 2014 г. регистрационный № 32308)</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Правила по охране труда в строительстве (утверждены приказом Министерства труда и социальной защиты Российской Федерации от 1 июня 2015 г. № 336н, зарегистрированным в Министерстве юстиции Российской Федерации 13 апреля 2014 г. регистрационный № 38511)</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Федеральные нормы и правила в области промышленной безопасности «Правила безопасности при взрывных работах» (утверждены приказом Федеральной службы по технологическому, экологическому и атомному надзору от 16 декабря 2013 г. № 605, зарегистрированным в Министерстве юстиции Российской Федерации 1 апреля 2014 г., регистрационный № 31796)</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> Правила плавания судов по внутренним водным путям (утверждены приказом Министерства транспорта Российской Федерации от 19 января 2018 г. № 19, зарегистрированным Министерством юстиции Российской Федерации 7 марта 2018 г., регистрационный № 50283)</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> Российский речной регистр. Правила. - М. Российский речной регистр, 2015</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> ВСН 012-88 Строительство магистральных и промысловых трубопроводов. Контроль качества и приемка работ</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> ВСН 014-89 Строительство магистральных и промысловых трубопроводов. Охрана окружающей среды</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> ВСН 31-81 Инструкция по производству строительных работ в охранных зонах магистральных трубопроводов Министерства нефтяной промышленности</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> ВСН 51-1-80 Инструкция по производству строительных работ в охранных зонах магистральных трубопроводов Министерства газовой промышленности</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> ВСН 004-88 Строительство магистральных трубопроводов. Технология и организация</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> ВСН 006-89 Строительство магистральных и промысловых трубопроводов. Сварка</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> ВСН 011-88 Строительство магистральных и промысловых трубопроводов. Очистка полости и испытание</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> ВСН 010-88 Строительство магистральных трубопроводов. Подводные переходы</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> РД 31.84.01-90 Единые правила безопасности труда на водолазных работах (части I и II)</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> ПОТ Р О-00030172-01 Правила по охране труда при производстве дноуглубительных работ и обслуживании специальных механизмов и устройств на дноуглубительных снарядах речного флота</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> Правила техники безопасности при строительстве магистральных стальных трубопроводов (утверждены Министерством строительства предприятий нефтяной и газовой промышленности СССР 11 августа 1981 г.)</li><li id="bib-22" data-s data-n="[22]"><span class="bibn">[22]</span> ПБ 03-273-99 Правила аттестации сварщиков и специалистов сварочного производства</li><li id="bib-23" data-s data-n="[23]"><span class="bibn">[23]</span> СНиП 12-03-2001 Безопасность труда в строительстве. Часть 1. Общие требования</li><li id="bib-24" data-s data-n="[24]"><span class="bibn">[24]</span> СНиП 12-04-2002 Безопасность труда в строительстве. Часть 2. Строительное производство</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-422-1325800-2018&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -1050,5 +1061,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

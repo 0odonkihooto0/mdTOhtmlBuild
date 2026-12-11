@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-106-13330-2012">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 106.13330.2012 «Животноводческие, птицеводческие и зверовод»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2011-12-29", "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-106-13330-2012"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 106.13330.2012 «Животноводческие, птицеводческие и зверовод»", "headline": "СП 106.13330.2012 «Животноводческие, птицеводческие и зверовод»", "legislationIdentifier": "СП 106.13330.2012", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationDate": "2011-12-29", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2011-12-29", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-106-13330-2012"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 106.13330.2012", "item": "https://komplid.ru/normativ/sp-106-13330-2012"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 106.13330.2012</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 106.13330.2012</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-106-13330-2012&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -408,9 +418,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> СП 35-101-2001 Проектирование зданий и сооружений с учетом доступности для маломобильных групп населения. Общие требования</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> СП 35-104-2001 Здания и помещения с местами труда для инвалидов</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Перечень зданий и помещений предприятий Минсельхоза России с установлением их категорий по взрывопожарной и пожарной опасности, а также классов взрывопожарных и пожарных зон по ПУЭ. Утвержден Минсельхозом РФ 20.09.01</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> ОСН-АПК 2.10.14.001-04 Нормы по проектированию административных, бытовых зданий и помещений для животноводческих, звероводческих и птицеводческих предприятий и других объектов сельскохозяйственного назначения</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> РД-АПК 1.10.01.02-10 Методические рекомендации по технологическому проектированию ферм и комплексов крупного рогатого скота</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> ВНТП 2-96 Ведомственные нормы технологического проектирования свиноводческих предприятий</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> НТП-АПК 1.10.03.001-00 Нормы технологического проектирования овцеводческих предприятий</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> РД-АПК 1.10.03.01-11 Методические рекомендации по технологическому проектированию козоводческих ферм и комплексов</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> НТП-АПК 1.10.04.001-00 Нормы технологического проектирования коневодческих предприятий</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> НТП-АПК 1.10.04.002-02 Нормы технологического проектирования верблюдоводческих предприятий</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> НТП-АПК 1.10.04.003-03 Нормы технологического проектирования конноспортивных комплексов</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> НТП-АПК 1.10.05.001-01 Нормы технологического проектирования птицеводческих предприятий</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> НТП-АПК 1.10.06.001-00 Нормы технологического проектирования звероводческих и кролиководческих ферм</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> РД-АПК 3.10.01.07-08 Методические рекомендации по теплотехническому расчету полов в местах отдыха животных при бесподстилочном содержании</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> Перечень полимерных материалов и конструкций, разрешенных к применению в строительстве и технологическом оборудовании животноводческих помещений. Утвержден Главным Государственным ветеринарным инспектором Российской Федерации 26.02.09</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> Ветеринарно-санитарные правила по организации и проведению дератизационных мероприятий. Утверждены Департаментом ветеринарии Минсельхоза России 14.03.01</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> РД-АПК 1.10.15.02-08 Методические рекомендации по технологическому проектированию систем удаления и подготовки к использованию навоза и помета</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> НТП-АПК 1.10.07.001-02 Нормы технологического проектирования ветеринарных объектов животноводческих, звероводческих и птицеводческих предприятий и крестьянских хозяйств</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> НТП-АПК 1.10.07.003-02 Нормы технологического проектирования станций и пунктов искусственного осеменения</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> Рекомендации по расчету и проектированию систем обеспечения микроклимата животноводческих помещений с утилизацией теплоты выбросного воздуха (Утверждены Минсельхозом РФ 08.04.04)</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> ПУЭ Правила устройства электроустановок</li><li id="bib-22" data-s data-n="[22]"><span class="bibn">[22]</span> СО 153-34.21.122-2003 Инструкция по устройству молниезащиты зданий, сооружений и промышленных коммуникаций</li><li id="bib-23" data-s data-n="[23]"><span class="bibn">[23]</span> ПОТ РМ-016-2001 Межотраслевые правила по охране труда (правила безопасности) при эксплуатации электроустановок</li><li id="bib-24" data-s data-n="[24]"><span class="bibn">[24]</span> НТПС-88 Нормы технологического проектирования электросетей сельскохозяйственного назначения</li><li id="bib-25" data-s data-n="[25]"><span class="bibn">[25]</span> ОСН-АПК 2.10.24.001-04 Нормы освещения сельскохозяйственных предприятий, зданий и сооружений</li><li id="bib-26" data-s data-n="[26]"><span class="bibn">[26]</span> Методика нормирования эксплуатационной надежности сельских распределительных электрических сетей среднего напряжения (Утверждена 20 февраля 2009 г. Вице-Президентом Россельхозакадемии Лачугой Ю.Ф.)</li><li id="bib-27" data-s data-n="[27]"><span class="bibn">[27]</span> ОСТ 46180-85 Защита сельскохозяйственных животных от поражения электрическим током. Выравнивание электрических потенциалов. Общие технические требования</li><li id="bib-28" data-s data-n="[28]"><span class="bibn">[28]</span> ОНД-86 Методика расчета концентраций в атмосферном воздухе вредных веществ, содержащихся в выбросах предприятий</li><li id="bib-29" data-s data-n="[29]"><span class="bibn">[29]</span> Методика расчета выделений (выбросов) загрязняющих веществ в атмосферу от животноводческих комплексов и звероферм (НИИ атмосферы С.-Петербург) Ключевые слова: животноводческие, птицеводческие и звероводческие здания и помещения, габариты помещений, строительные конструкции, теплоотдача, водоснабжение, канализация, отопление, вентиляция, электроснабжение, защита окружающей среды, противопожарные мероприятия</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-106-13330-2012&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -623,5 +634,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

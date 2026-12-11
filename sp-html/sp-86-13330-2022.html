@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-86-13330-2022">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 86.13330.2022 «Магистральные трубопроводы»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2022-04-14", "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-86-13330-2022"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 86.13330.2022 «Магистральные трубопроводы»", "headline": "СП 86.13330.2022 «Магистральные трубопроводы»", "legislationIdentifier": "СП 86.13330.2022", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationDate": "2022-04-14", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2022-04-14", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-86-13330-2022"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 86.13330.2022", "item": "https://komplid.ru/normativ/sp-86-13330-2022"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 86.13330.2022</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 86.13330.2022</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-86-13330-2022&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -1868,9 +1878,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> Федеральный закон от 26 июня 2008 г. № 102-ФЗ «Об обеспечении единства измерений»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Федеральный закон от 29 декабря 2004 г. № 190-ФЗ «Градостроительный кодекс Российской Федерации»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Федеральный закон от 25 октября 2001 г. № 136-ФЗ «Земельный кодекс Российской Федерации»</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Федеральный закон от 3 июня 2006 г. № 74-ФЗ «Водный кодекс Российской Федерации»</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> Федеральный закон от 7 марта 2001 г. № 24-ФЗ «Кодекс внутреннего водного транспорта Российской Федерации»</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> Федеральный закон от 8 ноября 2007 г. № 257-ФЗ «Об автомобильных дорогах и о дорожной деятельности в Российской Федерации и о внесении изменений в отдельные законодательные акты Российской Федерации»</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Федеральный закон от 21 февраля 1992 г. № 2395-1 «О недрах»</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Федеральный закон от 4 декабря 2006 г. № 200-ФЗ «Лесной кодекс Российской Федерации»</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> Федеральный закон от 22 июля 2008 г. № 123-ФЗ «Технический регламент о требованиях пожарной безопасности»</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> Федеральный закон от 2 июня 1998 г. № 89-ФЗ «Об отходах производства и потребления»</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> Федеральный закон от 10 января 2002 г. № 7-ФЗ «Об охране окружающей среды»</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> Федеральный закон от 4 мая 1999 г. № 96-ФЗ «Об охране атмосферного воздуха»</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> Федеральный закон от 7 мая 2001 г. № 49-ФЗ «О территориях традиционного природопользования коренных малочисленных народов Севера, Сибири и Дальнего Востока Российской Федерации»</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> Федеральный закон от 24 апреля 1995 г. № 52-ФЗ «О животном мире»</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> Федеральный закон от 14 марта 1995 г. № 33-ФЗ «Об особо охраняемых природных территориях»</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> Приказ Министерства топлива и энергетики Российской Федерации от 4 февраля 2000 г. № 37 «Об утверждении Инструкции по разработке проектов производства работ по строительству нефтегазопродуктопроводов»</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> Постановление Правительства Российской Федерации от 6 февраля 2012 г. № 92 «О федеральном органе исполнительной власти, уполномоченном на выдачу разрешений на строительство и разрешений на ввод в эксплуатацию объектов капитального строительства»</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> СНиП 12-03-2001 Безопасность труда в строительстве. Часть 1. Общие требования</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> Постановление Совета Министров -Правительства Российской Федерации от 23 октября 1993 г. № 1090 «О правилах дорожного движения»</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> ОДМ 218.4.001-2008 Методические рекомендации по организации обследования и испытания мостовых сооружений на автомобильных дорогах</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> Постановление Правительства Российской Федерации от 16 февраля 2008 г. № 87 «О составе разделов проектной документации и требованиях к их содержанию»</li><li id="bib-22" data-s data-n="[22]"><span class="bibn">[22]</span> ОДН 218.010-98 Инструкция по проектированию, строительству и эксплуатации ледовых переправ</li><li id="bib-23" data-s data-n="[23]"><span class="bibn">[23]</span> Постановление Правительства Российской Федерации от 16 сентября 2020 г. № 1479 «Об утверждении Правил противопожарного режима в Российской Федерации»</li><li id="bib-24" data-s data-n="[24]"><span class="bibn">[24]</span> Приказ Министерства природных ресурсов и экологии Российской Федерации от 10 июля 2020 г. № 434 «Об утверждении Правил использования лесов для строительства, реконструкции, эксплуатации линейных объектов и Перечня случаев использования лесов для строительства, реконструкции, эксплуатации линейных объектов без предоставления лесного участка, с установлением или без установления сервитута, публичного сервитута»</li><li id="bib-25" data-s data-n="[25]"><span class="bibn">[25]</span> Постановление Правительства Российской Федерации от 7 октября 2020 г. № 1614 «Об утверждении Правил пожарной безопасности в лесах»</li><li id="bib-26" data-s data-n="[26]"><span class="bibn">[26]</span> Постановление Правительства Российской Федерации от 7 мая 2019 г. № 566 «Об утверждении Правил выполнения работ по лесовосстановлению или лесоразведению лицами, использующими леса в соответствии со статьями 43-46 Лесного кодекса Российской Федерации, и лицами, обратившимися с ходатайством или заявлением об изменении целевого назначения лесного участка»</li><li id="bib-27" data-s data-n="[27]"><span class="bibn">[27]</span> Постановление Правительства Российской Федерации от 10 июля 2018 г. № 800 «О проведении рекультивации и консервации земель»</li><li id="bib-28" data-s data-n="[28]"><span class="bibn">[28]</span> СНиП 12-04-2002 Безопасность труда в строительстве. Часть 2. Строительное производство</li><li id="bib-29" data-s data-n="[29]"><span class="bibn">[29]</span> Приказ Министерства транспорта Российской Федерации от 19 января 2018 г. № 19 «Об утверждении Правил плавания судов по внутренним водным путям»</li><li id="bib-30" data-s data-n="[30]"><span class="bibn">[30]</span> ВСН 163-83 Учет деформаций речных русел и берегов водоемов в зоне подводных переходов магистральных трубопроводов (нефтегазопроводов)</li><li id="bib-31" data-s data-n="[31]"><span class="bibn">[31]</span> Приказ Федеральной службы по экологическому, технологическому и атомному надзору от 15 декабря 2020 г. № 534 «Об утверждении федеральных норм и правил в области промышленной безопасности «Правила безопасности в нефтяной и газовой промышленности»</li><li id="bib-32" data-s data-n="[32]"><span class="bibn">[32]</span> Приказ Федеральной службы государственной статистики от 9 октября 2020 г. № 627 «Об утверждении формы федерального статистического наблюдения с указаниями по ее заполнению для организации Федеральной службой по надзору в сфере природопользования федерального статистического наблюдения»</li><li id="bib-33" data-s data-n="[33]"><span class="bibn">[33]</span> Приказ Федеральной службы государственной статистики от 27 декабря 2019 г. № 815 «Об утверждении формы федерального статистического наблюдения с указаниями по ее заполнению для организации Федеральным агентством водных ресурсов федерального статистического наблюдения об использовании воды»</li><li id="bib-34" data-s data-n="[34]"><span class="bibn">[34]</span> Постановление Правительства Российской Федерации от 1 февраля 2006 г. № 54 «О государственном строительном надзоре в Российской Федерации»</li><li id="bib-35" data-s data-n="[35]"><span class="bibn">[35]</span> РД-11-05-2007 Порядок ведения общего и (или) специального журнала учета выполнения работ при строительстве, реконструкции, капитальном ремонте объектов капитального строительства</li><li id="bib-36" data-s data-n="[36]"><span class="bibn">[36]</span> РД-11-02-2006 Требования к составу и порядку ведения исполнительной документации при строительстве, реконструкции, капитальном ремонте объектов капитального строительства и требования, предъявляемые к актам освидетельствования работ, конструкций, участков сетей инженерно-технического обеспечения</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-86-13330-2022&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -2083,5 +2094,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>
