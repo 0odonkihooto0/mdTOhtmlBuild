@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-14 13:20:21",
+ "generatedAt": "2026-12-14 15:36:18",
  "input": "normative-md",
  "counts": {
-  "ok": 150,
-  "warn": 173,
+  "ok": 159,
+  "warn": 190,
   "fail": 0
  },
  "docs": [
@@ -152,7 +152,7 @@
    "designation": "СП 118.13330.2022",
    "file": "SP_118.13330.2022_«СНиП 31-06-2009 Общественные здания и сооружения».md",
    "status": "warn",
-   "sizeKb": 403,
+   "sizeKb": 404,
    "formulaStubs": 0,
    "formulasResolved": 0,
    "imageStubs": 0,
@@ -188,6 +188,20 @@
    "lostLines": 8,
    "sections": 7,
    "glossary": 71
+  },
+  {
+   "slug": "sp-121-13330-2019",
+   "designation": "СП 121.13330.2019",
+   "file": "SP_121.13330.2019_«СНиП 32-03-96 Аэродромы».md",
+   "status": "warn",
+   "sizeKb": 682,
+   "formulaStubs": 141,
+   "formulasResolved": 141,
+   "imageStubs": 19,
+   "imagesResolved": 19,
+   "lostLines": 2,
+   "sections": 12,
+   "glossary": 32
   },
   {
    "slug": "sp-122-13330-2012",
@@ -244,6 +258,20 @@
    "lostLines": 1,
    "sections": 10,
    "glossary": 16
+  },
+  {
+   "slug": "sp-127-13330-2017",
+   "designation": "СП 127.13330.2017",
+   "file": "SP_127.13330.2017_«СНиП 2.01.28-85 Полигоны по обезвреживанию и захоронению то.md",
+   "status": "ok",
+   "sizeKb": 148,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 0,
+   "sections": 12,
+   "glossary": 15
   },
   {
    "slug": "sp-128-13330-2016",
@@ -848,6 +876,20 @@
    "glossary": 15
   },
   {
+   "slug": "sp-259-1325800-2016",
+   "designation": "СП 259.1325800.2016",
+   "file": "SP_259.1325800.2016_«Мосты в условиях плотной городской застройки. Правила проек.md",
+   "status": "ok",
+   "sizeKb": 237,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 0,
+   "sections": 4,
+   "glossary": 0
+  },
+  {
    "slug": "sp-260-1325800-2016",
    "designation": "СП 260.1325800.2016",
    "file": "SP_260.1325800.2016_«Конструкции стальные тонкостенные из холодногнутых оцинкова.md",
@@ -866,7 +908,7 @@
    "designation": "СП 261.1325800.2016",
    "file": "SP_261.1325800.2016_«Железнодорожный путь промышленного транспорта. Правила прое.md",
    "status": "ok",
-   "sizeKb": 332,
+   "sizeKb": 333,
    "formulaStubs": 2,
    "formulasResolved": 2,
    "imageStubs": 0,
@@ -1114,6 +1156,20 @@
    "glossary": 60
   },
   {
+   "slug": "sp-278-1325800-2016",
+   "designation": "СП 278.1325800.2016",
+   "file": "SP_278.1325800.2016_«Здания образовательных организаций высшего образования. Пра.md",
+   "status": "warn",
+   "sizeKb": 213,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 2,
+   "sections": 8,
+   "glossary": 0
+  },
+  {
    "slug": "sp-279-1325800-2016",
    "designation": "СП 279.1325800.2016",
    "file": "SP_279.1325800.2016_«Здания профессиональных образовательных организаций. Правил.md",
@@ -1268,6 +1324,20 @@
    "glossary": 19
   },
   {
+   "slug": "sp-289-1325800-2017",
+   "designation": "СП 289.1325800.2017",
+   "file": "SP_289.1325800.2017_«Сооружения животноводческих, птицеводческих и звероводчески.md",
+   "status": "warn",
+   "sizeKb": 219,
+   "formulaStubs": 9,
+   "formulasResolved": 9,
+   "imageStubs": 28,
+   "imagesResolved": 28,
+   "lostLines": 4,
+   "sections": 6,
+   "glossary": 16
+  },
+  {
    "slug": "sp-290-1325800-2016",
    "designation": "СП 290.1325800.2016",
    "file": "SP_290.1325800.2016_«Водопропускные гидротехнические сооружения (водосбросные, в.md",
@@ -1380,6 +1450,20 @@
    "glossary": 3
   },
   {
+   "slug": "sp-298-1325800-2017",
+   "designation": "СП 298.1325800.2017",
+   "file": "SP_298.1325800.2017_«Системы вентиляции тоннелей автодорожных. Правила проектиро.md",
+   "status": "ok",
+   "sizeKb": 412,
+   "formulaStubs": 66,
+   "formulasResolved": 66,
+   "imageStubs": 28,
+   "imagesResolved": 28,
+   "lostLines": 0,
+   "sections": 15,
+   "glossary": 41
+  },
+  {
    "slug": "sp-299-1325800-2017",
    "designation": "СП 299.1325800.2017",
    "file": "SP_299.1325800.2017_«Конструкции деревянные с узлами на винтах. Правила проектир.md",
@@ -1436,6 +1520,34 @@
    "glossary": 14
   },
   {
+   "slug": "sp-302-1325800-2017",
+   "designation": "СП 302.1325800.2017",
+   "file": "SP_302.1325800.2017_«Склады для аварийно химически опасных веществ. Правила прое.md",
+   "status": "warn",
+   "sizeKb": 145,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 2,
+   "sections": 8,
+   "glossary": 6
+  },
+  {
+   "slug": "sp-303-1325800-2017",
+   "designation": "СП 303.1325800.2017",
+   "file": "SP_303.1325800.2017_«Здания одноэтажные промышленных предприятий. Правила эксплу.md",
+   "status": "ok",
+   "sizeKb": 529,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 0,
+   "sections": 18,
+   "glossary": 5
+  },
+  {
    "slug": "sp-304-1325800-2017",
    "designation": "СП 304.1325800.2017",
    "file": "SP_304.1325800.2017_«Конструкции большепролетных зданий и сооружений. Правила эк.md",
@@ -1490,6 +1602,34 @@
    "lostLines": 18,
    "sections": 13,
    "glossary": 19
+  },
+  {
+   "slug": "sp-308-1325800-2017",
+   "designation": "СП 308.1325800.2017",
+   "file": "SP_308.1325800.2017_«Исправительные учреждения и центры уголовно-исполнительной .md",
+   "status": "warn",
+   "sizeKb": 2562,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 7,
+   "imagesResolved": 7,
+   "lostLines": 45,
+   "sections": 41,
+   "glossary": 15
+  },
+  {
+   "slug": "sp-309-1325800-2017",
+   "designation": "СП 309.1325800.2017",
+   "file": "SP_309.1325800.2017_«Здания театрально-зрелищные. Правила проектирования».md",
+   "status": "ok",
+   "sizeKb": 363,
+   "formulaStubs": 1,
+   "formulasResolved": 1,
+   "imageStubs": 6,
+   "imagesResolved": 6,
+   "lostLines": 0,
+   "sections": 12,
+   "glossary": 37
   },
   {
    "slug": "sp-31-13330-2021",
@@ -1562,6 +1702,20 @@
    "glossary": 26
   },
   {
+   "slug": "sp-314-1325800-2017",
+   "designation": "СП 314.1325800.2017",
+   "file": "SP_314.1325800.2017_«Пути наземные рельсовые крановые. Проектирование, устройств.md",
+   "status": "warn",
+   "sizeKb": 386,
+   "formulaStubs": 9,
+   "formulasResolved": 9,
+   "imageStubs": 39,
+   "imagesResolved": 39,
+   "lostLines": 1,
+   "sections": 8,
+   "glossary": 29
+  },
+  {
    "slug": "sp-315-1325800-2017",
    "designation": "СП 315.1325800.2017",
    "file": "SP_315.1325800.2017_«Тепловые сети бесканальной прокладки. Правила проектировани.md",
@@ -1574,6 +1728,20 @@
    "lostLines": 1,
    "sections": 13,
    "glossary": 10
+  },
+  {
+   "slug": "sp-316-1325800-2017",
+   "designation": "СП 316.1325800.2017",
+   "file": "SP_316.1325800.2017_«Терминалы контейнерные. Правила проектирования».md",
+   "status": "warn",
+   "sizeKb": 534,
+   "formulaStubs": 42,
+   "formulasResolved": 42,
+   "imageStubs": 8,
+   "imagesResolved": 8,
+   "lostLines": 3,
+   "sections": 16,
+   "glossary": 45
   },
   {
    "slug": "sp-317-1325800-2017",
@@ -1870,6 +2038,20 @@
    "glossary": 1
   },
   {
+   "slug": "sp-338-1325800-2017",
+   "designation": "СП 338.1325800.2017",
+   "file": "SP_338.1325800.2017_«Защита от шума для высокоскоростных железнодорожных линий. .md",
+   "status": "warn",
+   "sizeKb": 611,
+   "formulaStubs": 63,
+   "formulasResolved": 63,
+   "imageStubs": 50,
+   "imagesResolved": 50,
+   "lostLines": 1,
+   "sections": 18,
+   "glossary": 70
+  },
+  {
    "slug": "sp-339-1325800-2017",
    "designation": "СП 339.1325800.2017",
    "file": "SP_339.1325800.2017_«Конструкции из ячеистых бетонов. Правила проектирования».md",
@@ -1924,6 +2106,20 @@
    "lostLines": 0,
    "sections": 13,
    "glossary": 33
+  },
+  {
+   "slug": "sp-342-1325800-2017",
+   "designation": "СП 342.1325800.2017",
+   "file": "SP_342.1325800.2017_«Защита железнодорожного пути и сооружений от неблагоприятны.md",
+   "status": "ok",
+   "sizeKb": 459,
+   "formulaStubs": 28,
+   "formulasResolved": 28,
+   "imageStubs": 19,
+   "imagesResolved": 19,
+   "lostLines": 0,
+   "sections": 14,
+   "glossary": 27
   },
   {
    "slug": "sp-343-1325800-2017",
@@ -2042,7 +2238,7 @@
    "designation": "СП 352.1325800.2017",
    "file": "SP_352.1325800.2017_«Здания жилые одноквартирные с деревянным каркасом. Правила .md",
    "status": "ok",
-   "sizeKb": 165,
+   "sizeKb": 166,
    "formulaStubs": 0,
    "formulasResolved": 0,
    "imageStubs": 16,
@@ -2276,6 +2472,20 @@
    "glossary": 24
   },
   {
+   "slug": "sp-37-13330-2012",
+   "designation": "СП 37.13330.2012",
+   "file": "SP_37.13330.2012_«СНиП 2.05.07-91_ Промышленный транспорт».md",
+   "status": "warn",
+   "sizeKb": 1565,
+   "formulaStubs": 5,
+   "formulasResolved": 5,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 1,
+   "sections": 12,
+   "glossary": 0
+  },
+  {
    "slug": "sp-370-1325800-2017",
    "designation": "СП 370.1325800.2017",
    "file": "SP_370.1325800.2017_«Устройства солнцезащитные зданий. Правила проектирования».md",
@@ -2344,6 +2554,34 @@
    "lostLines": 0,
    "sections": 14,
    "glossary": 12
+  },
+  {
+   "slug": "sp-375-1325800-2017",
+   "designation": "СП 375.1325800.2017",
+   "file": "SP_375.1325800.2017_«Трубы промышленные дымовые. Правила проектирования».md",
+   "status": "warn",
+   "sizeKb": 473,
+   "formulaStubs": 24,
+   "formulasResolved": 24,
+   "imageStubs": 12,
+   "imagesResolved": 12,
+   "lostLines": 1,
+   "sections": 18,
+   "glossary": 27
+  },
+  {
+   "slug": "sp-376-1325800-2017",
+   "designation": "СП 376.1325800.2017",
+   "file": "SP_376.1325800.2017_«Жилые здания и помещения для временного проживания. Правила.md",
+   "status": "ok",
+   "sizeKb": 180,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 0,
+   "sections": 11,
+   "glossary": 0
   },
   {
    "slug": "sp-377-1325800-2017",
@@ -2444,6 +2682,20 @@
    "glossary": 4
   },
   {
+   "slug": "sp-383-1325800-2018",
+   "designation": "СП 383.1325800.2018",
+   "file": "SP_383.1325800.2018_«Комплексы физкультурно-оздоровительные. Правила проектирова.md",
+   "status": "warn",
+   "sizeKb": 242,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 1,
+   "sections": 17,
+   "glossary": 9
+  },
+  {
    "slug": "sp-384-1325800-2018",
    "designation": "СП 384.1325800.2018",
    "file": "SP_384.1325800.2018_«Конструкции строительные тентовые. Правила проектирования».md",
@@ -2498,6 +2750,20 @@
    "lostLines": 0,
    "sections": 16,
    "glossary": 4
+  },
+  {
+   "slug": "sp-390-1325800-2018",
+   "designation": "СП 390.1325800.2018",
+   "file": "SP_390.1325800.2018_«Здания и сооружения спортивно-адаптивных школ и центров ада.md",
+   "status": "warn",
+   "sizeKb": 198,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 13,
+   "imagesResolved": 13,
+   "lostLines": 1,
+   "sections": 8,
+   "glossary": 2
   },
   {
    "slug": "sp-392-1325800-2018",
@@ -2568,6 +2834,20 @@
    "lostLines": 2,
    "sections": 8,
    "glossary": 16
+  },
+  {
+   "slug": "sp-397-1325800-2018",
+   "designation": "СП 397.1325800.2018",
+   "file": "SP_397.1325800.2018_«Здания и сооружения конноспортивных комплексов. Правила про.md",
+   "status": "ok",
+   "sizeKb": 173,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 0,
+   "sections": 9,
+   "glossary": 12
   },
   {
    "slug": "sp-398-1325800-2018",
@@ -3032,6 +3312,20 @@
    "glossary": 3
   },
   {
+   "slug": "sp-431-1325800-2019",
+   "designation": "СП 431.1325800.2019",
+   "file": "SP_431.1325800.2019_«Дороги промышленные автомобильные. Правила проектирования и.md",
+   "status": "ok",
+   "sizeKb": 350,
+   "formulaStubs": 5,
+   "formulasResolved": 5,
+   "imageStubs": 10,
+   "imagesResolved": 10,
+   "lostLines": 0,
+   "sections": 16,
+   "glossary": 13
+  },
+  {
    "slug": "sp-432-1325800-2019",
    "designation": "СП 432.1325800.2019",
    "file": "SP_432.1325800.2019_«Покрытия огнезащитные. Мониторинг технического состояния».md",
@@ -3186,6 +3480,20 @@
    "glossary": 3
   },
   {
+   "slug": "sp-443-1325800-2019",
+   "designation": "СП 443.1325800.2019",
+   "file": "SP_443.1325800.2019_«Мосты с конструкциями из алюминиевых сплавов. Правила проек.md",
+   "status": "warn",
+   "sizeKb": 454,
+   "formulaStubs": 51,
+   "formulasResolved": 51,
+   "imageStubs": 12,
+   "imagesResolved": 12,
+   "lostLines": 1,
+   "sections": 17,
+   "glossary": 30
+  },
+  {
    "slug": "sp-445-1325800-2018",
    "designation": "СП 445.1325800.2018",
    "file": "SP_445.1325800.2018_«Водопропускные трубы и системы водоотвода в районах вечной .md",
@@ -3212,6 +3520,20 @@
    "lostLines": 2,
    "sections": 8,
    "glossary": 3
+  },
+  {
+   "slug": "sp-447-1325800-2019",
+   "designation": "СП 447.1325800.2019",
+   "file": "SP_447.1325800.2019_«Железные дороги в районах вечной мерзлоты. Основные положен.md",
+   "status": "warn",
+   "sizeKb": 360,
+   "formulaStubs": 19,
+   "formulasResolved": 19,
+   "imageStubs": 13,
+   "imagesResolved": 13,
+   "lostLines": 3,
+   "sections": 18,
+   "glossary": 21
   },
   {
    "slug": "sp-448-1325800-2019",
@@ -3380,6 +3702,20 @@
    "lostLines": 2,
    "sections": 14,
    "glossary": 12
+  },
+  {
+   "slug": "sp-461-1325800-2019",
+   "designation": "СП 461.1325800.2019",
+   "file": "SP_461.1325800.2019_«Биопереходы на объектах транспортной инфраструктуры. Правил.md",
+   "status": "warn",
+   "sizeKb": 123,
+   "formulaStubs": 0,
+   "formulasResolved": 0,
+   "imageStubs": 12,
+   "imagesResolved": 12,
+   "lostLines": 2,
+   "sections": 7,
+   "glossary": 8
   },
   {
    "slug": "sp-462-1325800-2019",
@@ -3736,7 +4072,7 @@
    "designation": "СП 488.1325800.2020",
    "file": "SP_488.1325800.2020_«Аэродромы и посадочные площадки с покрытиями облегченного т.md",
    "status": "warn",
-   "sizeKb": 361,
+   "sizeKb": 362,
    "formulaStubs": 11,
    "formulasResolved": 11,
    "imageStubs": 0,
@@ -3764,7 +4100,7 @@
    "designation": "СП 490.1325800.2020",
    "file": "SP_490.1325800.2020_«Аэродромы. Правила производства работ».md",
    "status": "warn",
-   "sizeKb": 945,
+   "sizeKb": 946,
    "formulaStubs": 1,
    "formulasResolved": 1,
    "imageStubs": 0,
@@ -4110,6 +4446,20 @@
    "glossary": 48
   },
   {
+   "slug": "sp-55-13330-2016",
+   "designation": "СП 55.13330.2016",
+   "file": "SP_55.13330.2016_«СНиП 31-02-2001 Дома жилые одноквартирные».md",
+   "status": "warn",
+   "sizeKb": 201,
+   "formulaStubs": 2,
+   "formulasResolved": 2,
+   "imageStubs": 0,
+   "imagesResolved": 0,
+   "lostLines": 1,
+   "sections": 10,
+   "glossary": 19
+  },
+  {
    "slug": "sp-56-13330-2021",
    "designation": "СП 56.13330.2021",
    "file": "SP_56.13330.2021_«СНиП 31-03-2001 Производственные здания».md",
@@ -4444,6 +4794,20 @@
    "lostLines": 0,
    "sections": 11,
    "glossary": 0
+  },
+  {
+   "slug": "sp-93-13330-2016",
+   "designation": "СП 93.13330.2016",
+   "file": "SP_93.13330.2016_«СНиП 2.01.54-84 Защитные сооружения гражданской обороны в п.md",
+   "status": "warn",
+   "sizeKb": 251,
+   "formulaStubs": 62,
+   "formulasResolved": 62,
+   "imageStubs": 5,
+   "imagesResolved": 5,
+   "lostLines": 1,
+   "sections": 7,
+   "glossary": 22
   },
   {
    "slug": "sp-94-13330-2016",
