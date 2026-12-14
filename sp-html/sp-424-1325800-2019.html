@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-424-1325800-2019">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 424.1325800.2019 «Трубопроводы магистральные и промысловые для нефти и газа.»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": null, "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-424-1325800-2019"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 424.1325800.2019 «Трубопроводы магистральные и промысловые для нефти и газа.»", "headline": "СП 424.1325800.2019 «Трубопроводы магистральные и промысловые для нефти и газа.»", "legislationIdentifier": "СП 424.1325800.2019", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-424-1325800-2019"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 424.1325800.2019", "item": "https://komplid.ru/normativ/sp-424-1325800-2019"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 424.1325800.2019</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 424.1325800.2019</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-424-1325800-2019&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -577,9 +587,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> [Федеральный закон от 29 декабря 2004 г. № 190-ФЗ «Градостроительный кодекс Российской Федерации»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> ПУЭ Правила устройства электроустановок (6, 7-е изд.)</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> ПБ 03-273-99 Правила аттестации сварщиков и специалистов сварочного производства</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Приказ Федеральной службы по экологическому, технологическому и атомному надзору от 14 марта 2014 г № 102 «Об утверждении Федеральных норм и правил в области промышленной безопасности «Требования к производству сварочных работ на опасных производственных объектах» (зарегистрирован в Министерстве юстиции Российской Федерации 16 мая 2014 г., регистрационный № 32308)</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> ВСН 39-1.22-007-2002 Указания по применению вставок электроизолирующих для газопровода</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> РД 153-39.4-091-01 Инструкция по защите городских подземных трубопроводов от коррозии</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Приказ Министерства труда и социальной защиты Российской Федерации от 8 сентября 2014 г. № 614н «Об утверждении профессионального стандарта «Специалист по электрохимической защите от коррозии линейных сооружений и объектов» (зарегистрирован в Министерстве юстиции Российской Федерации 26 сентября 2014 г., регистрационный № 34196)</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Приказ Федеральной службы по экологическому, технологическому и атомному надзору от 12 ноября 2013 г. N 533 «Об утверждении Федеральных норм и правил в области промышленной безопасности «Правила безопасности опасных производственных объектов, на которых используются подъемные сооружения» (зарегистрирован в Министерстве юстиции Российской Федерации 31 декабря 2014 г., регистрационный № 30992)</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> Приказ Министерства труда и социальной защиты Российской Федерации от 24 июля 2013 г. N 328н «Об утверждении Правил по охране труда при эксплуатации электроустановок» (зарегистрирован в Министерстве юстиции Российской Федерации 12 декабря 2013 г, регистрационный N 30593)</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> Приказ Министерства труда и социальной защиты Российской Федерации от 17 сентября 2014 г. N 624н «Об утверждении Правил по охране труда при погрузочно-разгрузочных работах и размещении грузов» (зарегистрирован в Министерстве юстиции Российской Федерации 5 ноября 2014 г, регистрационный N 34558)</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> Приказ Министерства труда и социальной защиты Российской Федерации от 23 декабря 2014 г. № 1101н «Об утверждении Правил по охране труда при выполнении электросварочных и газосварочных работ (зарегистрирован в Министерстве юстиции Российской Федерации 20 февраля 2015 г, регистрационный N 36155)</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> Приказ Министерства труда и социальной защиты Российской Федерации от 17 августа 2015 г. № 552н «Об утверждении Правил по охране труда при работе с инструментом и приспособлениями» (зарегистрирован в Министерстве юстиции Российской Федерации 2 октября 2015 г, регистрационный N 39125)</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> СП 2.2.2.1327-03 Гигиенические требования к организации технологических процессов, производственному оборудованию и рабочему инструменту</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> СНиП 12-04-2002 Безопасность труда в строительстве. Часть 2. Строительное производство</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> Технический регламент Таможенного союза ТР ТС 012/2011 «О безопасности оборудования для работы во взрывоопасных средах», утвержден Решением Комиссии Таможенного союза от 18 октября 2011г. № 825</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> ВСН 012-88 Строительство магистральных и промысловых трубопроводов. Контроль качества и приемка работ. Часть II. Формы документации и правила ее оформления в процессе сдачиприемки</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-424-1325800-2019&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -792,5 +803,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

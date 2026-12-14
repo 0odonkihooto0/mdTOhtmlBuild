@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-317-1325800-2017">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 317.1325800.2017 «Инженерно-геодезические изыскания для строительства. Общие»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": null, "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-317-1325800-2017"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 317.1325800.2017 «Инженерно-геодезические изыскания для строительства. Общие»", "headline": "СП 317.1325800.2017 «Инженерно-геодезические изыскания для строительства. Общие»", "legislationIdentifier": "СП 317.1325800.2017", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-317-1325800-2017"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 317.1325800.2017", "item": "https://komplid.ru/normativ/sp-317-1325800-2017"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 317.1325800.2017</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 317.1325800.2017</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-317-1325800-2017&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -684,9 +694,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> Федеральный закон от 30 декабря 2015 г. № 431-ФЗ «О геодезии, картографии и пространственных данных и о внесении изменений в отдельные законодательные акты Российской Федерации»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Постановление Правительства Российской Федерации от 16 февраля 2008 г. № 87 «О составе разделов проектной документации и требованиях к их содержанию»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Постановление Правительства Российской Федерации от 31 марта 2017 г. № 402 «Об утверждении правил выполнения инженерных изысканий, необходимых для подготовки документации по планировке территории, перечня видов инженерных изысканий, необходимых для подготовки документации по планировке территории, и о внесении изменений в постановление Правительства Российской Федерации от 19 января 2006 г. № 20»</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> ОСТ 68-14-99 Виды и процессы геодезической и картографической производственной деятельности. Термины и определения</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> ОСТ 68-15-01 Измерения геодезические. Термины и определения</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> ГКИНП (ОНТА)-17-267-02 Инструкция о порядке предоставления в пользование и использования материалов и данных федерального картографо-геодезического фонда</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> ГКИНП (ГНТА)-17-195-99 Инструкция по проведению технологической поверки геодезических приборов</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> ГКИНП (ГНТА)-03-010-03 Инструкция по нивелированию I, II, III и IV классов</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> ГКИНП (ГНТА)-17-004-99 Инструкция о порядке контроля и приемки геодезических, топографических и картографических работ</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> ГКИНП (ОНТА)-02-262-02 Инструкция по развитию съемочного обоснования и съемке ситуации и рельефа с применением глобальных навигационных спутниковых систем ГЛОНАСС и GPS</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> ГКИНП (ОНТА)-01-271-03 Руководство по созданию и реконструкции городских геодезических сетей с использованием спутниковых систем ГЛОНАСС/GPS</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> ГКИНП-02-033-82 Инструкция по топографической съемке в масштабах 1:5000, 1:2000, 1:1000 и 1:500</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> ГКИНП-07-016-91 Правила закладки центров и реперов на пунктах геодезической и нивелирной сетей</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> Условные знаки для топографических планов масштабов 1:5000, 1:2000, 1:1000 и 1:500</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> Условные знаки для топографической карты масштаба 1:10000</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> ГКИНП-09-032-80 Основные положения по аэрофотосъемке, выполняемой для создания и обновления топографических карт и планов</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> ГКИНП (ГНТА)-02-036-02 Инструкция по фотограмметрическим работам при создании топографических карт и планов</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> ГКИНП 02-121-79 Руководство по дешифрированию аэроснимков при топографической съемке и обновлении планов масштабов 1:2000 и 1:5000</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> СП 11-104-97 Инженерно-геодезические изыскания для строительства. Часть II. Выполнение съемки подземных коммуникаций при инженерно-геодезических изысканиях для строительства</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> СП 11-104-97 Инженерно-геодезические изыскания для строительства. Часть III. Инженерно-гидрографические работы при инженерных изысканиях для строительства.</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-317-1325800-2017&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -899,5 +910,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

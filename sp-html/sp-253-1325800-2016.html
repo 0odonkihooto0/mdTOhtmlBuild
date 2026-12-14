@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-253-1325800-2016">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 253.1325800.2016 «Инженерные системы высотных зданий»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2016-08-03", "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-253-1325800-2016"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 253.1325800.2016 «Инженерные системы высотных зданий»", "headline": "СП 253.1325800.2016 «Инженерные системы высотных зданий»", "legislationIdentifier": "СП 253.1325800.2016", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationDate": "2016-08-03", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2016-08-03", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-253-1325800-2016"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 253.1325800.2016", "item": "https://komplid.ru/normativ/sp-253-1325800-2016"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 253.1325800.2016</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 253.1325800.2016</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-253-1325800-2016&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -1038,9 +1048,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> Постановление Правительства РФ от 16 февраля 2008 года № 87 «О составе разделов проектной документации и требованиях к их содержанию»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Федеральный закон от 30 декабря 2009 г. № 384-ФЗ «Технический регламент о безопасности зданий и сооружений»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Федеральный закон от 10 января 2002 г. № 7-ФЗ «Об охране окружающей среды»</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Федеральный закон от 30 марта 1999 г. № 52-ФЗ «О санитарноэпидемиологическом благополучии населения»</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> ГН 2.1.6.1338-03 Гигиенические нормативы. Предельно допустимые концентрации (ПДК) загрязняющих веществ в атмосферном воздухе населенных мест</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> СП 41-101-95 Проектирование тепловых пунктов</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Федеральный закон от 23 ноября 2009 г. № 261-ФЗ «Об энергосбережении и о повышении энергетической эффективности и о внесении изменений в отдельные законодательные акты Российской Федерации»</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Постановление Правительства РФ от 29 октября 2010 года № 870 «Об утверждении технического регламента о безопасности сетей газораспределения и газопотребления»</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> ОНД-86 Методика расчета концентраций в атмосферном воздухе вредных веществ, содержащихся в выбросах предприятий</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> ПУЭ «Правила устройства электроустановок . Издание 7»</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> СП 41-104-2000 Проектирование автономных источников теплоснабжения</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> Федеральный закон от 22 июля 2008 г. № 123-ФЗ «Технический регламент о требованиях пожарной безопасности»</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> ПБ 09-592-03 Правила устройства и безопасной эксплуатации холодильных систем</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> Федеральные нормы и правила в области промышленной безопасности «Правила промышленной безопасности опасных производственных объектов, на которых используется оборудование, работающее под избыточным давлением». Утверждены Федеральной службой по экологическому, технологическому и атомному надзору, приказ от 25 марта 2014 года № 116</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> СН 2.2.4/2.1.8.562-96 Шум на рабочих местах, в помещениях жилых, общественных зданий и на территории жилой застройки.</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> СП 40-102-2000 Проектирование и монтаж трубопроводов систем водоснабжения и канализации из полимерных материалов. Общие требования</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> СП 40-107-2003 Проектирование, монтаж и эксплуатация систем внутренней канализации из полипропиленовых труб</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> СП 31-110-2003 Проектирование и монтаж электроустановок жилых и общественных зданий</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> НТПД-90 Нормы технологического проектирования дизельных электростанций. Утверждены Минэнерго СССР. Протокол от 13 июля 1990 г. № 38</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> РД 34.21.122-87 Инструкция по устройству молниезащиты зданий и сооружений. Утверждена Главтехуправлением Минэнерго СССР 12 октября 1987г.</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> СО-153-34.21.122-2003 Инструкция по устройству молниезащиты зданий, сооружений и промышленных коммуникаций Введены в действие с 30 июня 2003 г.</li><li id="bib-22" data-s data-n="[22]"><span class="bibn">[22]</span> Федеральный закон от 10 июля 2012 г. № 117-ФЗ «О внесении изменений в Федеральный закон «Технический регламент о требованиях пожарной безопасности»</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-253-1325800-2016&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -1253,5 +1264,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

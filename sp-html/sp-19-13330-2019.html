@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-19-13330-2019">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 19.13330.2019 «Сельскохозяйственные предприятия. Планировочная организация»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2019-10-14", "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-19-13330-2019"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 19.13330.2019 «Сельскохозяйственные предприятия. Планировочная организация»", "headline": "СП 19.13330.2019 «Сельскохозяйственные предприятия. Планировочная организация»", "legislationIdentifier": "СП 19.13330.2019", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationDate": "2019-10-14", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2019-10-14", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-19-13330-2019"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 19.13330.2019", "item": "https://komplid.ru/normativ/sp-19-13330-2019"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 19.13330.2019</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 19.13330.2019</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-19-13330-2019&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -497,9 +507,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Федеральный закон от 22 июля 2008 г. № 123 -ФЗ «Технический регламент о требованиях пожарной безопасности»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Федеральный закон от 25 октября 2001 г. № 136 -ФЗ « Земельный кодекс Российской Федерации »</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Федеральный закон от 14 марта 1995 г. № 33 -ФЗ «Об особо охраняемых природных территориях» [ 5 ] Федеральный закон от 3 июня 2006 г. № 74 -ФЗ « Водный кодекс Российской Федерации »</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> Федеральный закон от 10 января 2002 г. № 7 -ФЗ «Об охране окружающей среды»</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Федеральный закон от 2 июля 2013 г. № 148 -ФЗ «Об аквакультуре (рыбоводстве) и о внесении изменений в отдельные законодательные акты»</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Федеральный закон от 16 июля 1998 г. № 101 -ФЗ «О государственном регулировании обеспечения плодородия земель сельскохозяйственного назначения»</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> Постановление Правительства Российской Федерации от 10 июля 2018 г. № 800 «О проведении рекультивации и консервации земель»</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> ПУЭ Правила устройства электроустановок (7 -е изд.)</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> РД -АПК 3.10.07.05 -17 Ветеринарно -санитарные требования при проектировании, строительстве, реконструкции и эксплуатации животноводческих помещений</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> РД -АПК 1.10.01.0 1-18 Методические рекомендации по технологическому проектированию ферм и комплексов крупного рогатого скота</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> РД -АПК 1.10.01.03 -12 Методические рекомендации по технологическому проектированию ферм крупного рогатого скота крестьянских (фермерских) хозяйств [ 14 ] РД -АПК 1.10.02.04 -12 Методические рекомендации по технологическому проектированию свиноводческих ферм и комплексов [ 15 ] РД -АПК 1.10.02.01 -13 Методические рекомендации по технологическому проектированию свиноводческих ферм крестьянских (фермерских) хозяйств [ 16 ] РД -АПК 1.10.03.02 -12 Методические рекомендации по технологическому проектированию овцеводческих объектов [1 7 ] РД -АПК 1.10.03.01 -11 Методические рекомендации по технологическому проектированию козоводческих ферм и комплексов [18] [РД](kodeks://link/d?nd=1200109700) [-](kodeks://link/d?nd=1200109700) [АПК](kodeks://link/d?nd=1200109700) [1.10.04.03](kodeks://link/d?nd=1200109700) [-13](kodeks://link/d?nd=1200109700) Методические проектированию коневодческих предприятий [1 9 ] НТП -АПК 1.10.04.003 -03 Нормы технологического проектирования конно -спортивных комплексов [ 20 ] НТП -АПК 1.10.04.002 -02 Нормы технологического проектирования верблюдоводческих объектов</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> РД -АПК 1.10.05.04 -13 Методические рекомендации по технологическому проектированию птицеводческих предприятий</li><li id="bib-22" data-s data-n="[22]"><span class="bibn">[22]</span> НТП -АПК 1.10.06.001 -00 Нормы технологического проектирования звероводческих и кролиководческих ферм</li><li id="bib-23" data-s data-n="[23]"><span class="bibn">[23]</span> РД -АПК 1.10.06.02 -13 Методические рекомендации по технологическому проектированию звероводческих и кролиководческих ферм крестьянских (фермерских) хозяйств [2 4 ] РД -АПК 1.10.07.01 -12 Методические рекомендации по технологическому рекомендации по технологическому проектированию ветеринарных объектов для животноводческих, звероводческих , птицеводческих предприятий и крестьянских (фермерских) хозяйств [2 5 ] НТП -АПК 1.10.07.003 -02 Нормы технологического проектирования станций и пунктов искусственного осеменения животных [2 6 ] РД -АПК 1.10.07.04 -17 Методические рекомендации по технологическому проектированию ветеринарно -санитарных утилизационных заводов [2 7 ] РД -АПК 1.10.09.01 -14 Методические рекомендации по технологическому проектированию теплиц и тепличных комбинатов для выращивания овощей и рассады</li><li id="bib-28" data-s data-n="[28]"><span class="bibn">[28]</span> НТП -АПК 1.10.11.001 -00 Нормы технологического проектирования хранилищ силоса и сенажа [2 9 ] НТП -АПК 1.10.12.001 -02 Нормы технологического проектирования предприятий по хранению и обработке картофеля и плодоовощной продукции [ 30 ] НТП -АПК 1.10.13.001 -03 Нормы технологического проектирования складов твердых минеральных удобрений и химических мелиорантов</li><li id="bib-31" data-s data-n="[31]"><span class="bibn">[31]</span> НТП -АПК 1.10.13.002 -03 Нормы технологического проектирования складов жидких средств химизации</li><li id="bib-32" data-s data-n="[32]"><span class="bibn">[32]</span> НТП -АПК 1.10.13.003 -03 Нормы технологического проектирования складов пестицидов</li><li id="bib-33" data-s data-n="[33]"><span class="bibn">[33]</span> РД -АПК 1.10.15.02 -17 Методические рекомендации по технологическому проектированию систем удаления и подготовки к использованию навоза и помета [3 4 ] НТП -АПК 1.10.16.001 -02 Нормы технологического проектирования кормоцехов для животноводческих ферм и комплексов [3 5 ] РД -АПК 1.10.17.01 -15 Методические рекомендации по технологическому проектированию предприятий по производству комбикормов [3 6 ] Приказ Федеральной службы по экологическому, технологическому и атомному надзору от 16 декабря 2013 г. № 605 « Об утверждении федеральных норм и правил в области промышленной безопасности « Правила безопасности при взрывных работах » [3 7 ] РД -АПК 3.10.01.0 317 Методическое пособие по проектированию сооружений ливневой канализации животноводческих предприятий [38 ] СН 2963 -84 Временные санитарные нормы и правила защиты населения от воздействия электромагнитных полей, создаваемых радиотехническими объектами [3 9] НПБ 101 -95 Нормы проектирования объектов пожарной охраны</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-19-13330-2019&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -712,5 +723,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

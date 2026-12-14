@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-482-1325800-2020">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 482.1325800.2020 «Инженерно­-гидрометеорологические изыскания для строительст»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": null, "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-482-1325800-2020"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 482.1325800.2020 «Инженерно­-гидрометеорологические изыскания для строительст»", "headline": "СП 482.1325800.2020 «Инженерно­-гидрометеорологические изыскания для строительст»", "legislationIdentifier": "СП 482.1325800.2020", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-482-1325800-2020"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 482.1325800.2020", "item": "https://komplid.ru/normativ/sp-482-1325800-2020"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 482.1325800.2020</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 482.1325800.2020</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-482-1325800-2020&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -631,9 +641,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> Федеральный закон от 3 июня 2006 г. № 74-ФЗ «Водный кодекс Российской Федерации»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Постановление Правительства Российской Федерации от 18 апреля 2014 г. № 360 «Об определении границ зон затопления, подтопления»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Федеральный закон от 29 декабря 2004 г. №190-ФЗ «Градостроительный кодекс Российской Федерации»</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Федеральный закон от 26 июня 2008 г. №102-ФЗ «Об обеспечении единства измерений»</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> СП 33-101-2003 Определение основных расчетных гидрологических характеристик</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> СТО ГГИ 52.08.40-2017 Определение морфометрических характеристик водных объектов суши и их водосборов с использованием географических информационных систем по цифровым картам Российской Федерации и спутниковым снимкам</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Постановление Правительства Российской Федерации от 2 ноября 2014 г. «О классификации гидротехнических сооружений»</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Наставление гидрометеорологическим станциям и постам. Выпуск 2. Гидрометеорологические наблюдения на постах. Часть I. Метеорологические наблюдения на постах ( утверждено Государственным комитетом СССР по гидрометеорологии и контролю природной среды 5 июня 1984 г.)</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> Изменение № 1 к Наставлению гидрометеорологическим станциям и постам. Выпуск 2. Гидрометеорологические наблюдения на постах. Часть I Метеорологические наблюдения на постах (утверждено Федеральной службой России по гидрометеорологии и мониторингу окружающей среды 18 декабря 2001 г.)</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> Наставление гидрометеорологическим станциям и постам. Выпуск 2. Гидрометеорологические наблюдения на постах. Часть II Гидрологические наблюдения на постах (утверждено Главным управлением гидрометеорологической службы при Совете Министров СССР 1 ноября 1973 г.)</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> Наставление гидрометеорологическим станциям и постам Выпуск 3 Метеорологические наблюдения на станциях. Часть I. Метеорологические наблюдения на станциях (утверждено Государственным комитетом СССР по гидрометеорологии и контролю природной среды 5 июня 1984 г.) СП .1325800.2020</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> Наставление гидрометеорологическим станциям и постам. Выпуск 6. Гидрологические наблюдения и работы на речных станциях и постах. Часть I. Гидрологические наблюдения и работы на больших и средних реках (утверждено Главным управлением гидрометеорологической службы при Совете Министров СССР 5 апреля 1977 г.)</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> РД 52.08.163-88 Дополнение к Наставлению гидрометеорологическим станциям и постам, выпуск 6, часть I Гидрологические наблюдения и работы на больших и средних реках</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> Наставление гидрометеорологическим станциям и постам. Выпуск 6. Гидрологические наблюдения и работы на речных станциях и постах. Часть II. Гидрологические наблюдения и работы на малых реках (одобрено Главным управлением гидрометеорологической службы при Совете Министров СССР 4 июня 1971 г.)</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> Наставление гидрометеорологическим станциям и постам. Выпуск 7. Гидрометеорологические наблюдения на озерах и водохранилищах Часть I. Гидрометеорологические наблюдения на озерах и водохранилищах (утверждено Главным управлением гидрометеорологической службы при Совете Министров СССР 15 марта 1972 г.)</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> Наставление Государственного комитета СССР по гидрометеорологии гидрометеорологическим станциям и постам. Выпуск 8. Гидрометеорологические наблюдения на болотах (одобрено Государственным комитетом СССР по гидрометеорологии 23 декабря 1988 г.)</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> РД 52.10.842-2017 Наставление гидрометеорологическим станциям и постам. Выпуск 9. Гидрометеорологические наблюдения на морских станциях и постах. Часть I. Гидрометеорологические наблюдения на береговых станциях и постах</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> РД 52.08.767-2012 Расход воды на водотоках. Методика измерений акустическими доплеровскими профилографами «Stream Pro» и «Rio Grand»</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> СП 11-114-2004 Инженерные изыскания на континентальном шельфе для строительства морских нефтегазопромысловых сооружений</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> ВСН 163-83 Учет деформаций речных русел и берегов водоемов в зоне подводных переходов магистральных трубопроводов</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> СТО ГУ ГГИ 08.29-2009 Учет руслового процесса на участках подводных переходов трубопроводов через реки</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-482-1325800-2020&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -846,5 +857,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>

@@ -9,8 +9,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://komplid.ru/normativ/sp-476-1325800-2020">
+<meta property="og:site_name" content="Комплид">
+<meta property="og:image" content="https://komplid.ru/normativ/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){try{var mq=matchMedia('(prefers-color-scheme: dark)');function sys(){return mq.matches?'dark':'light'}var saved=localStorage.getItem('komplid_theme');document.documentElement.setAttribute('data-theme',saved||sys());if(mq.addEventListener)mq.addEventListener('change',function(){if(!localStorage.getItem('komplid_theme'))document.documentElement.setAttribute('data-theme',sys())});}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "СП 476.1325800.2020 «Территории городских и сельских поселений. Правила планиров»", "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2020-01-24", "dateModified": null, "author": {"@type": "Organization", "name": "Минстрой России"}, "publisher": {"@type": "Organization", "name": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-476-1325800-2020"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Legislation", "name": "СП 476.1325800.2020 «Территории городских и сельских поселений. Правила планиров»", "headline": "СП 476.1325800.2020 «Территории городских и сельских поселений. Правила планиров»", "legislationIdentifier": "СП 476.1325800.2020", "legislationType": "Свод правил", "legislationJurisdiction": "RU", "legislationDate": "2020-01-24", "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Минстрой России"}, "inLanguage": "ru", "about": "Свод правил (строительные нормы Российской Федерации)", "isBasedOn": "https://minstroyrf.gov.ru/", "datePublished": "2020-01-24", "publisher": {"@type": "Organization", "name": "Комплид", "alternateName": "Komplid", "url": "https://komplid.ru"}, "mainEntityOfPage": "https://komplid.ru/normativ/sp-476-1325800-2020"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://komplid.ru/"}, {"@type": "ListItem", "position": 2, "name": "Нормативные документы", "item": "https://komplid.ru/normativ"}, {"@type": "ListItem", "position": 3, "name": "СП 476.1325800.2020", "item": "https://komplid.ru/normativ/sp-476-1325800-2020"}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,6 +51,9 @@ a:hover{text-decoration:underline}
   text-overflow:ellipsis}
 .topbar .crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
+.topcta{flex:none;font-size:12.5px;font-weight:600;white-space:nowrap;padding:7px 12px;
+  border-radius:var(--r-2);background:var(--accent);color:oklch(0.2 0.03 65)}
+.topcta:hover{text-decoration:none;filter:brightness(1.06)}
 .iconbtn{width:34px;height:34px;border-radius:var(--r-2);border:1px solid var(--border);
   background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;
   font-size:15px;flex:none}
@@ -83,7 +90,7 @@ a:hover{text-decoration:underline}
 #sres .hit .n{font-family:var(--font-mono);color:var(--accent);font-size:10.5px;font-weight:600}
 #sres mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:2px;padding:0 1px}
 #sres .more{font-size:11.5px;color:var(--muted);padding:4px 9px}
-.main{padding:36px 52px 120px;max-width:860px;min-width:0}
+.main{padding:36px 52px 120px;max-width:860px;min-width:0;overflow-wrap:break-word}
 .doc-head{margin-bottom:40px;padding-bottom:26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
   letter-spacing:.12em;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
@@ -208,10 +215,12 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .acopy{left:auto;right:0;opacity:.5}
   .aquote{left:auto;right:26px;top:0;opacity:.5}
   .cursec{display:none}
+  .topbar{gap:10px;padding:10px 14px}
+  .topcta{padding:7px 10px;font-size:12px}
   ul.cl{margin-left:22px}
 }
 @media print{
-  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox{display:none!important}
+  .topbar,.toc,#progress,.acopy,.aquote,#search,#sres,.cta,.related,#totop,#lightbox,.topcta{display:none!important}
   .layout{display:block}
   .main{max-width:none;padding:0}
   body{font-size:11.5pt;background:#fff;color:#000}
@@ -224,9 +233,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <div id="progress"></div>
 <header class="topbar">
   <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">Komplid</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 476.1325800.2020</nav>
+  <nav class="crumbs"><a href="https://komplid.ru/">Комплид</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · СП 476.1325800.2020</nav>
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
+  <a class="topcta" href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-476-1325800-2020&amp;utm_content=topbar#ranniy-dostup">Ранний доступ</a>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
 </header>
 <div class="layout">
@@ -680,9 +690,10 @@ figure.fig img,figure.formula img{cursor:zoom-in}
 <section class="sec" id="biblio"><h2>Библиография</h2><ol class="biblio"><li id="bib-1" data-s data-n="[1]"><span class="bibn">[1]</span> Федеральный закон от 29 декабря 2004 г. № 190-ФЗ «Градостроительный кодекс Российской Федерации»</li><li id="bib-2" data-s data-n="[2]"><span class="bibn">[2]</span> Федеральный закон от 22 июля 2008 г. № 123-ФЗ «Технический регламент о требованиях пожарной безопасности»</li><li id="bib-3" data-s data-n="[3]"><span class="bibn">[3]</span> Федеральный закон от 3 июня 2006 г. № 74-ФЗ «Водный кодекс Российской Федерации»</li><li id="bib-4" data-s data-n="[4]"><span class="bibn">[4]</span> Федеральный закон от 24 ноября 1995 г. № 181-ФЗ «О социальной защите инвалидов в Российской Федерации»</li><li id="bib-5" data-s data-n="[5]"><span class="bibn">[5]</span> Федеральный закон от 30 марта 1999 г.№ 52-ФЗ «О санитарноэпидемиологическом благополучии населения»</li><li id="bib-6" data-s data-n="[6]"><span class="bibn">[6]</span> Федеральный закон от 10 января 2002 г. № 7-ФЗ «Об охране окружающей среды»</li><li id="bib-7" data-s data-n="[7]"><span class="bibn">[7]</span> Федеральный закон от 25 октября 2001 г. № 136-ФЗ «Земельный кодекс Российской Федерации»</li><li id="bib-8" data-s data-n="[8]"><span class="bibn">[8]</span> Федеральный закон от 4 мая 1999 г. № 96-ФЗ «Об охране атмосферного воздуха»</li><li id="bib-9" data-s data-n="[9]"><span class="bibn">[9]</span> Постановление Правительства Российской Федерации от 29 ноября 1999 г. № 1309 «О Порядке создания убежищ и иных объектов гражданской обороны»</li><li id="bib-10" data-s data-n="[10]"><span class="bibn">[10]</span> Приказ Министерства природных ресурсов и экологии Российской Федерации от 6 июня 2017 г. № 273 «Об утверждении методов расчетов рассеивания выбросов вредных (загрязняющих) веществ в атмосферном воздухе»</li><li id="bib-11" data-s data-n="[11]"><span class="bibn">[11]</span> Методика «Критерии оценки экологической обстановки территорий для выявления зон чрезвычайной экологической ситуации и зон экологического бедствия» (утверждена Министерством природных ресурсов Российской Федерации 30 ноября 1992 г.)</li><li id="bib-12" data-s data-n="[12]"><span class="bibn">[12]</span> СП 11-112-2001 Порядок разработки и состав раздела «Инженернотехнические мероприятия гражданской обороны. Мероприятия по предупреждению чрезвычайных ситуаций» градостроительной документации для территорий городских и сельских поселений, других муниципальных образований</li><li id="bib-13" data-s data-n="[13]"><span class="bibn">[13]</span> СП 30-102-99 Планировка и застройка территорий малоэтажного жилищного строительства</li><li id="bib-14" data-s data-n="[14]"><span class="bibn">[14]</span> СП 31-103-99 Здания, сооружения и комплексы православных храмов</li><li id="bib-15" data-s data-n="[15]"><span class="bibn">[15]</span> СП 35-106-2003 Расчет и размещение учреждений социального обслуживания пожилых людей</li><li id="bib-16" data-s data-n="[16]"><span class="bibn">[16]</span> СП 42-101-2003 Общие положения по проектированию и строительству газораспределительных систем из металлических и полиэтиленовых труб</li><li id="bib-17" data-s data-n="[17]"><span class="bibn">[17]</span> НПБ 101-95 Нормы проектирования объектов пожарной охраны</li><li id="bib-18" data-s data-n="[18]"><span class="bibn">[18]</span> ПУЭ Правила устройства электроустановок (7-е изд.)</li><li id="bib-19" data-s data-n="[19]"><span class="bibn">[19]</span> РД 34.20.185-94 Инструкция по проектированию городских электрических сетей (утвержден Министерством топлива и энергетики Российской Федерации 7 июля 1994 года)</li><li id="bib-20" data-s data-n="[20]"><span class="bibn">[20]</span> РД 45.120-2000 (НТП 112-2000) Нормы технологического проектирования. Городские и сельские телефонные сети (утвержден Минсвязи Российской Федерации, 12 октября 2000 г.)</li><li id="bib-21" data-s data-n="[21]"><span class="bibn">[21]</span> РД 153-34.0-48.518-98 Правила проектирования, строительства и эксплуатации волоконно-оптических линий связи на воздушных линиях электропередачи напряжением 110 кВ и выше (в четырех частях)</li><li id="bib-22" data-s data-n="[22]"><span class="bibn">[22]</span> ТР ЕАЭС 042/2017 Технический регламент Евразийского экономического союза «О безопасности оборудования для детских игровых площадок»</li></ol></section>
 
 
+<aside class="cta"><span>Ведёте исполнительную документацию? В «Комплид» акт скрытых работ создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.</span><a href="https://komplid.ru/?utm_source=normativ&amp;utm_medium=organic&amp;utm_campaign=sp-476-1325800-2020&amp;utm_content=footer#ranniy-dostup" rel="nofollow">Получить ранний доступ →</a></aside>
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
-  материалы — <a href="https://komplid.ru/">Komplid</a>, платформа для строительной документации.</p>
+  материалы — <a href="https://komplid.ru/">Комплид</a>, система для строительной документации.</p>
   <p>Нашли неточность распознавания? Напишите на hello@komplid.ru — исправим.</p>
 </footer>
 </main>
@@ -895,5 +906,6 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   });
 })();
 </script>
+
 </body>
 </html>
