@@ -1,6 +1,6 @@
 # CLAUDE.md — mdTOhtmlBuild
 
-Корпус строительных нормативов (323 СП) из PDF → интерактивные HTML для
+Корпус строительных нормативов (349 СП) из PDF → интерактивные HTML для
 [komplid.ru/normativ](https://komplid.ru/normativ). Python 3.11+, только стандартная
 библиотека (+ `pymupdf` для вырезок, `docling`/`pikepdf` для перегона PDF).
 ИИ в парсинге не используется — детерминированные правила и регулярные выражения.
@@ -33,7 +33,7 @@ python sp-builder/build.py --all -i normative-md -o sp-html                 # в
 | `normative-md/*.md` | корпус; `crops/*.json` — координаты формул и рисунков в PDF |
 | `sp-builder/` | генератор: `cleanup` → `parser` → `formula_crops` → `renderer`, CLI `build.py` |
 | `tools/` | `fetch_faufcc.py` (сверка с реестром ФАУ ФЦС и докачка PDF), `docling_rescan.py` (перегон PDF), `compare_and_promote.py` (гейт качества), `publish.py` (публикация на сайт) |
-| `sp-html/` | 323 готовые страницы + `img/<slug>/` + `build-report.json` |
+| `sp-html/` | 349 готовых страниц + `img/<slug>/` + `build-report.json` |
 | `downloads_faufcc/` | исходные PDF — источник вырезок; `metadata.json` — полные названия (имена файлов обрезаны), `registry-snapshot.json` — снимок реестра |
 | `normative-md-new/`, `sp-html-stage/` | staging перегона, в `.gitignore` |
 

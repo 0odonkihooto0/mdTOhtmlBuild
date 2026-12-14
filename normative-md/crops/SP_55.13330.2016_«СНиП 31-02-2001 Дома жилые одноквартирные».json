@@ -1,0 +1,40 @@
+{
+ "sourcePdf": "SP_55.13330.2016_«СНиП 31-02-2001 Дома жилые одноквартирные».pdf",
+ "doclingVersion": "2.105.0",
+ "generatedAt": "2026-12-14 12:39:37",
+ "totalPages": 38,
+ "pages": {
+  "14": {
+   "width": 595.32,
+   "height": 841.92
+  }
+ },
+ "formulas": [
+  {
+   "n": 1,
+   "page": 14,
+   "bbox": [
+    97.82,
+    181.33,
+    258.68,
+    193.42
+   ]
+  },
+  {
+   "n": 2,
+   "page": 14,
+   "bbox": [
+    97.82,
+    303.04,
+    258.68,
+    315.13
+   ]
+  }
+ ],
+ "pictures": [],
+ "counts": {
+  "formulaStubsMd": 2,
+  "imageStubsMd": 0
+ },
+ "warnings": []
+}
