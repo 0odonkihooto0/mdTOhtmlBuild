@@ -1000,7 +1000,7 @@ class Renderer:
 </nav>
 <main class="main">
 <header class="doc-head" data-s data-n="{H.escape(self.designation)}">
-  <div class="eyebrow">Свод правил · {H.escape(meta.get('snip', ''))}</div>
+  <div class="eyebrow">Свод правил{(" · " + H.escape(meta["snip"])) if meta.get("snip") else ""}</div>
   <h1>{H.escape(self.designation)} «{H.escape(meta.get('title', ''))}»</h1>
   <div class="badges">{''.join(badges)}</div>
   {status_note}
