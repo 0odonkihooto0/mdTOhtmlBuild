@@ -357,6 +357,13 @@ class SpParser:
                 # колонтитулы и повторы названия — везде мусор
                 if designation and bare.startswith(designation):
                     continue
+                # Документ в двух частях (СП 308) повторяет посреди текста титул,
+                # предисловие и содержание. Это служебные страницы: пропускаем их
+                # до следующего заголовка раздела, иначе вторая часть терялась целиком
+                if state == "body" and (bare in ("Предисловие", "Сведения о своде правил")
+                                        or re.fullmatch(r"Часть\s+[IVX\d]+", bare)):
+                    state = "toc"
+                    continue
                 if bare.startswith("СВОД ПРАВИЛ") or bare in (
                         "Предисловие", "Сведения о своде правил", "Содержание",
                         "Актуализированная редакция", "Издание официальное"):
@@ -456,7 +463,10 @@ class SpParser:
                             continue
                         # окно допуска: Docling иногда теряет заголовок раздела —
                         # следующий номер может «перепрыгнуть» на 1-3
-                        in_window = (state == "body"
+                        # «Содержание» второй части не обрывает тело документа: раздел
+                        # с ожидаемым номером продолжает его
+                        resumed = state == "toc" and bool(doc["sections"])
+                        in_window = ((state == "body" or resumed)
                                      and expected_section <= num <= expected_section + 3)
                         # Первые разделы без заголовков (СП 250: «Область применения» и
                         # «Нормативные ссылки» идут сплошным текстом после «Введения»):
@@ -548,7 +558,8 @@ class SpParser:
                 if state == "toc":
                     for ln in text.split("\n"):
                         tm = TOC_LINE_RE.match(ln.strip())
-                        if tm and len(tm.group(2)) > 3:
+                        if tm and len(tm.group(2)) > 3 \
+                                and not PREFACE_ITEM_RE.match(tm.group(2)):
                             toc_titles.setdefault(tm.group(1), tm.group(2).strip())
                 preamble_text.append(text)
                 continue

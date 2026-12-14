@@ -79,6 +79,27 @@ class TestLostSectionHeading(unittest.TestCase):
                          ["Область применения", "Нормативные ссылки"])
 
 
+class TestTwoPartDocument(unittest.TestCase):
+    """Вторая часть документа повторяет титул, предисловие и содержание (СП 308)."""
+
+    def test_second_contents_does_not_stop_body(self):
+        doc = parse("## 3 Правила производства работ\n\n"
+                    "3.1 Работы выполняют по проекту.\n\n"
+                    "## Часть II\n\n## Предисловие\n\n"
+                    "1 ИСПОЛНИТЕЛИ - АО «Тест»\n\n"
+                    "## Содержание\n\n- 4 Контроль………… 3\n\n"
+                    "## 4 Контроль\n\n"
+                    "4.1 Контроль ведут по журналу.\n\n"
+                    "| Помещение | Площадь |\n|---|---|\n| Кладовая | 16 |\n")
+        self.assertEqual([s["num"] for s in doc["sections"]], ["1", "2", "3", "4"])
+        self.assertEqual(clauses(doc, "4"), ["4.1"])
+        # таблица второй части на месте, предисловие в текст раздела 3 не попало
+        self.assertTrue(any(b["t"] == "table" for b in doc["sections"][3]["blocks"]))
+        self.assertEqual(clauses(doc, "3"), ["3.1"])
+        self.assertFalse(any("ИСПОЛНИТЕЛИ" in b.get("text", "")
+                             for b in doc["sections"][2]["blocks"]))
+
+
 class TestClauseNumbers(unittest.TestCase):
     def test_clause_glued_to_previous_paragraph(self):
         doc = parse("## 3 Правила производства работ\n\n"
