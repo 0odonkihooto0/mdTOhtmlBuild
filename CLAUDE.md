@@ -13,7 +13,7 @@
 ## 1. Обязательная верификация после правок
 
 ```bash
-cd sp-builder && python -m unittest test_cleanup   # тесты чистки, зависимостей нет
+cd sp-builder && python -m unittest test_cleanup test_parser   # чистка и структура, зависимостей нет
 python sp-builder/build.py "<один документ>.md" -o sp-html-stage --verbose  # быстрая проверка
 python sp-builder/build.py --all -i normative-md -o sp-html                 # весь корпус, ~100 с
 ```
@@ -32,9 +32,9 @@ python sp-builder/build.py --all -i normative-md -o sp-html                 # в
 |---|---|
 | `normative-md/*.md` | корпус; `crops/*.json` — координаты формул и рисунков в PDF |
 | `sp-builder/` | генератор: `cleanup` → `parser` → `formula_crops` → `renderer`, CLI `build.py` |
-| `tools/` | `docling_rescan.py` (перегон PDF), `compare_and_promote.py` (гейт качества), `publish.py` (публикация на сайт) |
+| `tools/` | `fetch_faufcc.py` (сверка с реестром ФАУ ФЦС и докачка PDF), `docling_rescan.py` (перегон PDF), `compare_and_promote.py` (гейт качества), `publish.py` (публикация на сайт) |
 | `sp-html/` | 323 готовые страницы + `img/<slug>/` + `build-report.json` |
-| `downloads_faufcc/` | исходные PDF — источник вырезок |
+| `downloads_faufcc/` | исходные PDF — источник вырезок; `metadata.json` — полные названия (имена файлов обрезаны), `registry-snapshot.json` — снимок реестра |
 | `normative-md-new/`, `sp-html-stage/` | staging перегона, в `.gitignore` |
 
 ## 3. Жёсткие правила
@@ -49,8 +49,9 @@ python sp-builder/build.py --all -i normative-md -o sp-html                 # в
    `ɛ` — это ε в шести СП и «б» в СП 54.
 4. **Никаких глобальных нормализаций.** Глобальный NFKD ломает «м²» → «м2»
    и «№» → «No». Только точечно, по конкретному блоку кодпоинтов.
-5. **Каждое правило чистки — с тестом** в `sp-builder/test_cleanup.py`, фиксирующим
-   и то, что должно измениться, и то, что измениться НЕ должно.
+5. **Каждое правило — с тестом**: чистка — `sp-builder/test_cleanup.py`, разбор
+   структуры — `sp-builder/test_parser.py`. Тест фиксирует и то, что должно
+   измениться, и то, что измениться НЕ должно.
 6. **Дефекты текста не требуют перезапуска Docling.** Правило в `cleanup.py` плюс
    пересборка (~100 с). Перегон нужен только для координат формул/картинок или
    когда у документа поехала структура.

@@ -98,6 +98,11 @@ h1{font-weight:650;font-size:30px;line-height:1.22;letter-spacing:-.02em;margin-
 .badge b{color:var(--ink);font-weight:600}
 .badge.st-active{border-color:color-mix(in oklch,var(--ok) 40%,transparent);color:var(--ok)}
 .badge.st-active b{color:var(--ok)}
+.badge.st-superseded{border-color:color-mix(in oklch,var(--warn) 60%,transparent);color:var(--accent-ink)}
+.badge.st-superseded b{color:var(--accent-ink)}
+.superseded{margin:14px 0;padding:12px 16px;border:1px solid color-mix(in oklch,var(--warn) 60%,transparent);
+  border-left-width:4px;border-radius:8px;background:color-mix(in oklch,var(--warn) 10%,transparent);
+  font-size:14.5px;line-height:1.55;color:var(--ink)}
 .disclaimer{font-size:12.5px;color:var(--muted);background:var(--inset);
   border:1px solid var(--border);border-radius:var(--r-3);padding:10px 14px;margin:14px 0}
 .tldr{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
@@ -638,8 +643,10 @@ class Renderer:
 
     def _clause(self, b: dict) -> str:
         cid, num = b["id"], b["num"]
+        # прежний якорь пункта, который раньше ошибочно был «подразделом»
+        alias = f'<a id="{b["alias"]}"></a>' if b.get("alias") else ""
         return (
-            f'<div class="clause" id="{cid}" data-s data-n="{num}">'
+            f'{alias}<div class="clause" id="{cid}" data-s data-n="{num}">'
             f'<button class="acopy" data-id="{cid}" title="Скопировать ссылку на пункт {num}">⧉</button>'
             f'<button class="aquote" data-id="{cid}" data-n="{num}" '
             f'title="Скопировать текст пункта {num} с ссылкой">❝</button>'
@@ -865,6 +872,25 @@ class Renderer:
             out.append(f'<script type="application/ld+json">{payload}</script>')
         return "\n".join(out)
 
+    def _default_description(self) -> str:
+        """Описание для поисковика, когда оверлея нет (322 документа из 323).
+
+        Без него <meta name="description"> на странице не было вовсе. Собирается
+        из того, что известно о документе наверняка: обозначение, название и
+        счётчики структуры. Ничего о статусе и редакции — этого генератор не знает.
+        """
+        meta = self.doc["meta"]
+        name = _shorten(meta.get("title", ""), 90)
+        parts = [_count(len(self.doc["sections"]), "раздел", "раздела", "разделов")]
+        if self.doc["appendices"]:
+            parts.append(_count(len(self.doc["appendices"]),
+                                "приложение", "приложения", "приложений"))
+        if self.doc["glossary"]:
+            parts.append(_count(len(self.doc["glossary"]), "термин", "термина", "терминов"))
+        snip = f" (взамен {meta['snip']})" if meta.get("snip") else ""
+        return (f"{self.designation} «{name}»{snip}: текст свода правил с оглавлением, "
+                f"поиском и ссылкой на каждый пункт — {', '.join(parts)}.")
+
     # ── сборка страницы ───────────────────────────────────────────────────────
     def render(self) -> str:
         meta = self.doc["meta"]
@@ -872,9 +898,13 @@ class Renderer:
         seo = ov.get("seo", {})
         status = ov.get("status", {})
         approval = meta.get("approval") or {}
+        full_name = f"{self.designation} «{meta.get('title', '')}»"
+        # Хвост «— текст с навигацией и поиском» дописываем только короткому названию:
+        # у длинного он уезжает за обрезку в выдаче и лишь удлиняет заголовок
         title = seo.get("title") or (
-            f"{self.designation} «{meta.get('title', '')}» — текст с навигацией и поиском")
-        description = seo.get("description", "")
+            f"{full_name} — текст с навигацией и поиском" if len(full_name) <= 80
+            else full_name)
+        description = seo.get("description") or self._default_description()
         canonical = self._canonical()
 
         badges = []
@@ -904,7 +934,10 @@ class Renderer:
                     f'{H.escape(ov["tldr"])}{chips}</div>')
 
         status_note = ""
-        if status.get("note"):
+        if status.get("note") and state == "superseded":
+            # заменённый документ: предупреждение должно читаться раньше текста нормы
+            status_note = f'<p class="superseded" role="note">{H.escape(status["note"])}</p>'
+        elif status.get("note"):
             status_note = f'<p class="bp" style="color:var(--muted);font-size:13px">{H.escape(status["note"])}</p>'
 
         docinfo = ""
@@ -1000,6 +1033,17 @@ class Renderer:
 
 def _shorten(s: str, n: int) -> str:
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
+def _count(n: int, one: str, few: str, many: str) -> str:
+    """«1 раздел», «3 раздела», «12 разделов»."""
+    if n % 10 == 1 and n % 100 != 11:
+        word = one
+    elif n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        word = few
+    else:
+        word = many
+    return f"{n} {word}"
 
 
 def _iso_to_ru(iso: str | None) -> str:
