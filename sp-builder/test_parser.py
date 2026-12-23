@@ -5,10 +5,13 @@
 абзацем, пункт — заголовком, а номер — с пробелом внутри. Тесты фиксируют и то,
 что должно распознаться, и то, что распознаваться НЕ должно.
 """
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+import parser
 from parser import looks_like_clause, name_from_stem, parse_file
 
 HEAD = ("## Содержание\n\n"
@@ -165,11 +168,49 @@ class TestClauseAsHeading(unittest.TestCase):
 
 
 class TestFullName(unittest.TestCase):
+    STEM = "SP_435.1325800.2018_«Конструкции бетонные и железобетонные монолитные. Правила п"
+    FULL = ("СП 435.1325800.2018 «Конструкции бетонные и железобетонные монолитные. "
+            "Правила производства и приемки работ»")
+
+    def _use_metadata(self, items: list[dict]) -> None:
+        """Подменяет metadata.json временным файлом.
+
+        Тест не должен зависеть от папки downloads_faufcc: в CI клон разреженный,
+        в нём только sp-builder, и на настоящем файле тест падал.
+        """
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "metadata.json"
+        path.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+        patcher = mock.patch.object(parser, "METADATA_PATH", path)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        parser._full_names.cache_clear()
+        # после теста кеш сбрасывается, чтобы подменённые названия не утекли дальше
+        self.addCleanup(parser._full_names.cache_clear)
+
     def test_truncated_filename_gets_full_title(self):
         # имя файла обрезано на «Правила п» — полное название берётся из metadata.json
-        name = name_from_stem("SP_435.1325800.2018_«Конструкции бетонные и "
-                              "железобетонные монолитные. Правила п")
+        self._use_metadata([{"title": self.FULL, "filename": self.STEM + ".pdf"}])
+        name = name_from_stem(self.STEM)
         self.assertEqual(name["designation"], "СП 435.1325800.2018")
+        self.assertEqual(name["title"], "Конструкции бетонные и железобетонные монолитные. "
+                                        "Правила производства и приемки работ")
+
+    def test_filename_title_when_metadata_has_no_entry(self):
+        # документа нет в metadata.json — остаётся название из имени файла, без кавычки
+        self._use_metadata([])
+        name = name_from_stem("SP_999.1325800.2099_«Тестовый свод правил»")
+        self.assertEqual(name["title"], "Тестовый свод правил")
+
+    @unittest.skipUnless(parser.METADATA_PATH.exists(),
+                         "нет downloads_faufcc/metadata.json (разреженный клон в CI)")
+    def test_real_metadata_is_readable(self):
+        # формат настоящего файла: если загрузчик его поменяет, названия молча
+        # снова станут обрывками — этот тест упадёт на машине с корпусом
+        parser._full_names.cache_clear()
+        self.addCleanup(parser._full_names.cache_clear)
+        name = name_from_stem(self.STEM)
         self.assertTrue(name["title"].endswith("Правила производства и приемки работ"))
 
     def test_snip_is_split_off(self):
