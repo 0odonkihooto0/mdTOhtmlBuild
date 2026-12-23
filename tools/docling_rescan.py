@@ -17,6 +17,7 @@
   python tools/docling_rescan.py --report sp-html/build-report.json --threads 4
   python tools/docling_rescan.py --file "SP_106" --threads 4
   python tools/docling_rescan.py --limit 5 --small-first
+  python tools/docling_rescan.py --new --threads 8      # только докачанные PDF
 
 Прогресс в normative-md-new/.progress.json — прерванный прогон продолжается
 с места остановки (ключ — md5 исходного PDF, как в direct_batch.py).
@@ -250,6 +251,16 @@ def _docling_version() -> str:
 # ── Отбор документов ─────────────────────────────────────────────────────────
 
 def select_pdfs(args) -> list[Path]:
+    if args.new:
+        # докачанные PDF (tools/fetch_faufcc.py): есть файл, но нет markdown в корпусе
+        corpus = ROOT / "normative-md"
+        pdfs = [p for p in PDF_DIR.glob("*.pdf")
+                if not (corpus / f"{p.stem}.md").exists()]
+        if not pdfs:
+            sys.exit("[i] новых PDF нет: у каждого есть markdown в normative-md/")
+        return sorted(pdfs, key=lambda p: p.stat().st_size) if args.small_first \
+            else sorted(pdfs, key=lambda p: p.name)
+
     if args.file:
         matches = sorted(PDF_DIR.glob(f"*{args.file}*.pdf"))
         if not matches:
@@ -304,6 +315,8 @@ def main() -> None:
     ap.add_argument("--report", help="build-report.json: перегнать только доки "
                                      "с потерянными формулами/картинками")
     ap.add_argument("--file", help="маска имени PDF (подстрока)")
+    ap.add_argument("--new", action="store_true",
+                    help="только PDF, которых ещё нет в normative-md/")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip", type=int, default=0)
     ap.add_argument("--force", action="store_true", help="перезаписать готовое")

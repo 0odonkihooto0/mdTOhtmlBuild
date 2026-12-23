@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import functools
+import json
 import re
 from pathlib import Path
 
@@ -26,6 +28,37 @@ BULLET_RE = re.compile(r"^-\s*(\S.*)$")
 BIB_ITEM_RE = re.compile(r"^\[(\d+)\]\s*(.+)$", re.S)
 TERM_RE = re.compile(r"^(?:(\d{1,2}\.\d{1,2})\s+)?(.+?)\s*:\s*(.+)$", re.S)
 SOURCE_REF_RE = re.compile(r"^\[[^\]]+\]$")
+# блок начинается с номера пункта или подраздела: «6.1 …», «- 6.1 …», «6.1.2»
+LEAD_NUM_RE = re.compile(r"^(?:-\s*)?(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)(?:\s|$)")
+# длинный заголовок раздела, ставший абзацем: «8 Геодезический контроль точности …»
+LONG_HEADING_RE = re.compile(r"^(?:-\s*)?(\d{1,2})\s+([А-ЯЁ].{3,400})$")
+# номер пункта посреди абзаца, после конца предложения: «…грунтов. 11.33 Мероприятия…»
+INLINE_CLAUSE_RE = re.compile(
+    r"(?<=[.;»)])\s+(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\s+(?=[А-ЯЁ])")
+# строка оглавления: «- 3 Термины и определения…………… 7»
+TOC_LINE_RE = re.compile(r"^(?:-\s*)?(\d{1,2})\s+([А-ЯЁ].*?)[\s.…]*\d*\s*$")
+# заголовок раздела и первый пункт (подраздел) одной строкой:
+# «5 Правила применения … 5.1 Восстановление поврежденных …»
+GLUED_HEADING_RE = re.compile(
+    r"^(?:-\s*)?(\d{1,2})\s+([А-ЯЁ].{3,300}?)\s+(\1\.1)\s+(?=[А-ЯЁ])")
+# номер пункта с пробелом у точки: «7. 2 Транспортные…», «5 . 4 Для отливок»,
+# «- 3 .1 каменная кладка» (199 строк в 13 документах; у СП 16 — 75)
+SPACED_NUM_RE = re.compile(
+    r"^((?:-\s*)?)(\d{1,2})\s?\.\s?(\d{1,2})(?:\s?\.\s?(\d{1,2}))?(?=\s+[А-ЯЁа-яё«(])")
+# цифры номера разорваны пробелом: «6. 2 4 Модуль упругости…» — это пункт 6.24
+SPLIT_DIGITS_RE = re.compile(r"^((?:-\s*)?)(\d{1,2})\s?\.\s?(\d)\s(\d)(?=\s+[А-ЯЁ])")
+# заголовок «## 5.8 …», который на деле пункт: в названии подраздела нет глагола нормы
+NORM_VERB_RE = re.compile(
+    r"\b(?:следует|должн[аоы]?|допускается|необходимо|принима(?:ют|ть|ется)|"
+    r"определя(?:ют|ется)|приведен[аоы]?|даны|включа(?:ет|ют)|"
+    r"устанавлива(?:ют|ется)|рекомендуется)\b")
+# названия первых разделов любого свода правил
+OPENING_TITLE_RE = re.compile(
+    r"^(?:Область применения|Нормативные ссылки|Термины|Общие положения)", re.I)
+# пункты предисловия: «1 ИСПОЛНИТЕЛИ – …», «6 ВВЕДЕН ВПЕРВЫЕ» — не разделы документа
+PREFACE_ITEM_RE = re.compile(
+    r"^(?:ИСПОЛНИТЕЛ|РАЗРАБОТАН|ВНЕСЕН|ПОДГОТОВЛЕН|УТВЕРЖДЕН|ЗАРЕГИСТРИРОВАН|"
+    r"ВВЕДЕН|ВЗАМЕН|ПЕРЕСМОТР|ИЗДАНИЕ)")
 
 DESIGNATION_RE = re.compile(r"СП\s+(\d+\.\d+(?:\.\d+)?\.(\d{4}))")
 APPROVAL_RE = re.compile(
@@ -46,6 +79,66 @@ def ru_date_iso(s: str) -> str | None:
     if not m or m.group(2).lower() not in MONTHS:
         return None
     return f"{m.group(3)}-{MONTHS[m.group(2).lower()]}-{int(m.group(1)):02d}"
+
+
+# имя файла: «SP_48.13330.2019_«СНиП 12-01-2004 Организация строительства»»
+STEM_RE = re.compile(r"SP_([\d.]+)_«(.+?)»?$")
+METADATA_PATH = Path(__file__).resolve().parent.parent / "downloads_faufcc" / "metadata.json"
+
+
+@functools.lru_cache(maxsize=1)
+def _full_names() -> dict[str, str]:
+    """Полное название документа по имени файла без расширения.
+
+    Загрузчик обрезает название в имени файла до 60 знаков, и у 219 документов
+    из 323 оно оборвано на полуслове («…монолитные. Правила п»). До 14.12.2026
+    этот обрывок стоял в <title>, <h1> и реестре сайта. Полное название лежит
+    в downloads_faufcc/metadata.json — оно взято из реестра ФАУ ФЦС.
+    """
+    if not METADATA_PATH.exists():
+        return {}
+    out: dict[str, str] = {}
+    for item in json.loads(METADATA_PATH.read_text(encoding="utf-8")):
+        m = re.match(r"^СП\s+[\d.]+\s+«(.+)»\s*$", item.get("title", ""), re.S)
+        if m:
+            out[Path(item["filename"]).stem] = re.sub(r"\s+", " ", m.group(1)).strip()
+    return out
+
+
+def name_from_stem(stem: str) -> dict:
+    """Имя файла → {designation, title, snip?}. Пусто, если имя не по шаблону."""
+    m = STEM_RE.match(stem)
+    if not m:
+        return {}
+    inner = _full_names().get(stem) or m.group(2).rstrip("»").strip()
+    out: dict = {"designation": "СП " + m.group(1)}
+    # «Название» (СНиП 30-02-97* Старое название)» — у СП 53: СНиП стоит в хвосте
+    tail = re.match(r"^(.+?)»\s*\((СНиП\s+\S+)\s.*\)$", inner)
+    head = re.match(r"^(СНиП\s+\S+)\s+(.*)$", inner)
+    if tail:
+        out["title"], out["snip"] = tail.group(1).strip(), tail.group(2)
+    elif head:
+        out["snip"], out["title"] = head.group(1), head.group(2).strip()
+    else:
+        out["title"] = inner
+    return out
+
+
+def looks_like_clause(text: str) -> bool:
+    """Текст после номера в заголовке «## N.M …» — предложение, а не название.
+
+    Docling оформляет заголовком 92 пункта корпуса («## 5.8 Уклон маршей следует
+    принимать:»). Парсер заводил для них подраздел: пункт оставался без якоря
+    p-5-8, а следующие пункты попадали «внутрь» него. Название подраздела —
+    именная группа без точки на конце; «Расчет влияния нового строительства.»
+    с точкой, но без глагола остаётся названием.
+    """
+    t = text.strip()
+    if not re.match(r"[А-ЯЁ«(]", t):
+        return False   # «## 7.1 для λ h или λ i при…» — обрывок пояснения к формуле
+    if t[-1] in ":;," or len(t) > 160 or NORM_VERB_RE.search(t):
+        return True
+    return t[-1] == "." and len(t.split()) >= 8
 
 
 def designation_to_slug(designation: str) -> str:
@@ -129,19 +222,7 @@ class SpParser:
     # -- метаданные ------------------------------------------------------------
     def _meta_from_filename(self) -> dict:
         # SP_48.13330.2019_«СНиП 12-01-2004 Организация строительства».md
-        name = self.path.stem
-        meta: dict = {}
-        m = re.match(r"SP_([\d.]+)_«(.+)»?$", name)
-        if m:
-            meta["designation"] = "СП " + m.group(1)
-            inner = m.group(2).rstrip("»")
-            sm = re.match(r"(СНиП\s+\S+)\s+(.*)$", inner)
-            if sm:
-                meta["snip"] = sm.group(1)
-                meta["title"] = sm.group(2).strip()
-            else:
-                meta["title"] = inner.strip()
-        return meta
+        return name_from_stem(self.path.stem)
 
     def _meta_from_preamble(self, text: str, meta: dict) -> None:
         if "designation" not in meta:
@@ -190,6 +271,9 @@ class SpParser:
         cur_appendix: dict | None = None
         expected_section = 1
         pending_num: str | None = None      # «3.53» из вырожденного заголовка
+        toc_titles: dict[str, str] = {}     # названия разделов из «Содержания»
+        title_tail = False                  # следующий абзац может продолжать заголовок
+        self._last_clause = None            # номер последнего пункта раздела
         img_counter = 0                     # сквозная нумерация image-стабов
         fml_counter = 0                     # сквозная нумерация formula-стабов
 
@@ -214,25 +298,71 @@ class SpParser:
             nonlocal cur_section, cur_sub, expected_section, state, is_terms
             state = "body"
             expected_section = int(n1) + 1
-            cur_section = {"num": n1, "title": title.strip(), "id": f"sec-{n1}",
+            # «## 2. Нормативные ссылки» — точка после номера; «## 8» — название
+            # осталось только в оглавлении
+            title = title.strip().lstrip(".").strip() or toc_titles.get(n1, "")
+            cur_section = {"num": n1, "title": title, "id": f"sec-{n1}",
                            "blocks": [], "subs": [], "clauses": []}
             cur_sub = None
             doc["sections"].append(cur_section)
             is_terms = "термины" in title.lower()
+            self._last_clause = None
+
+        def first_number_after(bi: int, limit: int = 12) -> str | None:
+            """Номер, с которого начинается ближайший блок после bi: «6.1» у пункта
+            или подраздела, «6» у настоящего заголовка раздела. Таблицы пропускаются."""
+            for nxt in blocks[bi + 1: bi + 1 + limit]:
+                if nxt["t"] == "table":
+                    continue
+                txt = nxt["text"].strip()
+                lm = LEAD_NUM_RE.match(txt)
+                if lm:
+                    return lm.group(1)
+                if nxt["t"] == "heading" and re.match(r"^\d{1,2}\s", txt):
+                    return txt.split()[0]
+            return None
 
         def norm_key(s: str) -> str:
             return re.sub(r"[^0-9а-яё]+", "", s.lower())
 
-        for blk in blocks:
+        for bi, blk in enumerate(blocks):
             t = blk["t"]
+            tail_ok, title_tail = title_tail, False
+
+            # номер с пробелами внутри: «7. 2 Транспортные…», «6. 2 4 Модуль…»
+            if state == "body" and cur_section is not None and t in ("heading", "para"):
+                fixed = self._fix_lead_number(blk["text"], cur_section["num"])
+                if fixed != blk["text"]:
+                    blk = {**blk, "text": fixed}
+
+            # пункт, оформленный заголовком, разбираем как обычный абзац
+            alias: str | None = None
+            if t == "heading" and state == "body":
+                cm = re.match(r"^(\d{1,2})\.(\d{1,2})(\.\d{1,2})?\s+(.+)$",
+                              re.sub(r"\s+", " ", blk["text"].strip()))
+                if cm and looks_like_clause(cm.group(4)):
+                    t = "para"
+                    if cur_section is not None and cm.group(1) == cur_section["num"] \
+                            and not cm.group(3):
+                        # раньше здесь был «подраздел» с якорем sec-N-M — он остаётся
+                        # вторым id пункта: якоря — публичный контракт
+                        alias = f"sec-{cm.group(1)}-{cm.group(2)}"
 
             # ── ЗАГОЛОВКИ ──────────────────────────────────────────────
             if t == "heading":
                 text = blk["text"].strip()
                 bare = re.sub(r"\s+", " ", text)
+                bare = re.sub(r"^[.·•]\s*(?=\d)", "", bare)  # «## . 4 Общие положения»
 
                 # колонтитулы и повторы названия — везде мусор
                 if designation and bare.startswith(designation):
+                    continue
+                # Документ в двух частях (СП 308) повторяет посреди текста титул,
+                # предисловие и содержание. Это служебные страницы: пропускаем их
+                # до следующего заголовка раздела, иначе вторая часть терялась целиком
+                if state == "body" and (bare in ("Предисловие", "Сведения о своде правил")
+                                        or re.fullmatch(r"Часть\s+[IVX\d]+", bare)):
+                    state = "toc"
                     continue
                 if bare.startswith("СВОД ПРАВИЛ") or bare in (
                         "Предисловие", "Сведения о своде правил", "Содержание",
@@ -325,16 +455,47 @@ class SpParser:
                         continue
                     if n2 is None:
                         num = int(n1)
+                        if PREFACE_ITEM_RE.match(title.strip()):
+                            # «## 1 ИСПОЛНИТЕЛИ – …» открывало «раздел 1», и настоящие
+                            # разделы документа после этого не узнавались (СП 250)
+                            if state in ("preamble", "toc"):
+                                preamble_text.append(bare)
+                            continue
                         # окно допуска: Docling иногда теряет заголовок раздела —
                         # следующий номер может «перепрыгнуть» на 1-3
-                        in_window = (state == "body"
+                        # «Содержание» второй части не обрывает тело документа: раздел
+                        # с ожидаемым номером продолжает его
+                        resumed = state == "toc" and bool(doc["sections"])
+                        in_window = ((state == "body" or resumed)
                                      and expected_section <= num <= expected_section + 3)
-                        if in_window or (state != "body" and num == 1):
+                        # Первые разделы без заголовков (СП 250: «Область применения» и
+                        # «Нормативные ссылки» идут сплошным текстом после «Введения»):
+                        # тело документа начинаем с первого заголовка, который совпал
+                        # с оглавлением, — иначе не откроется ни один раздел
+                        late_start = (
+                            state == "intro" and num <= 4 and title.strip(". ")
+                            and (norm_key(toc_titles.get(n1, "")) == norm_key(title)
+                                 or OPENING_TITLE_RE.match(title.strip(". "))))
+                        if in_window or (state != "body" and num == 1) or late_start:
+                            gm = GLUED_HEADING_RE.match(bare)
+                            if gm:  # «## 6 Расчетные характеристики 6.1 Расчетные сопротивления»
+                                open_section(n1, gm.group(2))
+                                cur_sub = {"num": f"{n1}.1",
+                                           "title": bare[gm.end():].strip(),
+                                           "id": f"sec-{n1}-1", "blocks": []}
+                                cur_section["subs"].append(cur_sub)
+                                continue
                             open_section(n1, title)
                             continue
                         # число вне последовательности — промоутнутый мусор
                         content_target().append({"t": "para", "text": bare})
                         continue
+                    # «## 7.1 …» при потерянном заголовке раздела 7: раздел открываем
+                    # сами, название берём из оглавления (иначе подраздел и все его
+                    # пункты уйдут абзацами в раздел 6 и останутся без якорей)
+                    if state == "body" and n3 is None and int(n1) == expected_section \
+                            and (n2 == "1" or n1 in toc_titles):
+                        open_section(n1, toc_titles.get(n1, ""))
                     # подраздел N.M
                     if cur_section is not None and n1 == cur_section["num"] and n3 is None:
                         cur_sub = {"num": f"{n1}.{n2}", "title": title.strip(),
@@ -351,6 +512,17 @@ class SpParser:
 
             # ── ТАБЛИЦЫ ────────────────────────────────────────────────
             if t == "table":
+                if state == "toc":
+                    # оглавление таблицей: строка «| 7 Название раздела ......... |».
+                    # Берём только ячейки с точками-лидерами — в них название целое;
+                    # без лидеров оно разорвано по ячейкам («| 1 Область | применения… |»)
+                    for row in blk["rows"]:
+                        cell = row.strip().strip("|").split("|")[0].strip()
+                        if not re.search(r"\.{3}|…", cell):
+                            continue
+                        tm = TOC_LINE_RE.match(cell)
+                        if tm and len(tm.group(2)) > 3:
+                            toc_titles.setdefault(tm.group(1), tm.group(2).strip())
                 if state in ("preamble", "toc"):
                     continue
                 parsed = parse_table(blk["rows"])
@@ -383,6 +555,12 @@ class SpParser:
                 if not text:
                     continue
             if state in ("preamble", "toc"):
+                if state == "toc":
+                    for ln in text.split("\n"):
+                        tm = TOC_LINE_RE.match(ln.strip())
+                        if tm and len(tm.group(2)) > 3 \
+                                and not PREFACE_ITEM_RE.match(tm.group(2)):
+                            toc_titles.setdefault(tm.group(1), tm.group(2).strip())
                 preamble_text.append(text)
                 continue
             # «УДК: … ОКС …» бывает абзацем, а не заголовком — переключаем хвост
@@ -412,6 +590,7 @@ class SpParser:
                 text = f"{pending_num} {text}"
                 pending_num = None
 
+
             # заголовок приложения, не ставший markdown-заголовком (Приложение И)
             if state == "appendix" and cur_appendix is not None \
                     and not cur_appendix["title"] and len(text) < 200 \
@@ -425,11 +604,54 @@ class SpParser:
             if state == "body":
                 first, _, rest = text.partition("\n")
                 hm = re.match(r"^(?:-\s*)?(\d{1,2})\s+([А-ЯЁ][^.:]{3,70})$", first.strip())
-                if hm and expected_section <= int(hm.group(1)) <= expected_section + 2:
+                # Если раздел с этим номером есть в оглавлении, строка обязана начинаться
+                # как его название: иначе «3 Рассчитывают сопротивление по формуле» из
+                # нумерованного перечня открывает «раздел 3»
+                toc_ok = True
+                if hm and hm.group(1) in toc_titles:
+                    want = norm_key(toc_titles[hm.group(1)])[:12]
+                    toc_ok = norm_key(hm.group(2)).startswith(want)
+                if hm and toc_ok \
+                        and expected_section <= int(hm.group(1)) <= expected_section + 2 \
+                        and not PREFACE_ITEM_RE.match(hm.group(2)):
                     open_section(hm.group(1), hm.group(2))
                     text = rest.strip()
                     if not text:
                         continue
+                else:
+                    flat = re.sub(r"\s*\n\s*", " ", text)
+                    gm = GLUED_HEADING_RE.match(flat)
+                    lm = LONG_HEADING_RE.match(flat)
+                    if gm and expected_section <= int(gm.group(1)) <= expected_section + 2:
+                        # «5 Правила … 5.1 Восстановление …» одной строкой
+                        open_section(gm.group(1), gm.group(2))
+                        text = flat[gm.start(3):].strip()
+                    elif lm and expected_section <= int(lm.group(1)) <= expected_section + 2 \
+                            and not PREFACE_ITEM_RE.match(lm.group(2)):
+                        # Длинный заголовок (больше 70 знаков или с точкой внутри) Docling
+                        # отдаёт абзацем или пунктом списка. Отличить его от пункта
+                        # нумерованного перечня можно только по соседу: сразу за
+                        # заголовком раздела N идёт пункт или подраздел N.1.
+                        n1, title = lm.group(1), lm.group(2).strip()
+                        if not title.endswith((".", ";", ":")) \
+                                and first_number_after(bi) in (f"{n1}.1", f"{n1}.1.1"):
+                            open_section(n1, title)
+                            title_tail = True
+                            continue
+                    elif tail_ok and cur_section is not None and flat[:1].islower() \
+                            and not cur_section["blocks"] and len(flat) < 200:
+                        # заголовок перенесён на вторую строку отдельным абзацем
+                        cur_section["title"] += " " + flat
+                        title_tail = True
+                        continue
+                    # заголовок раздела потерян целиком, а его первый пункт на месте
+                    fm = CLAUSE_RE.match(flat)
+                    lost_title = toc_titles.get(str(expected_section))
+                    if fm and lost_title and fm.group(1) in (
+                            f"{expected_section}.1", f"{expected_section}.1.1") \
+                            and (re.match(r"[А-ЯЁ«(]", fm.group(2))
+                                 or "термин" in lost_title.lower()):  # термин — со строчной
+                        open_section(str(expected_section), lost_title)
 
             if re.match(r"^Дата введения\b", text):
                 em = re.search(r"(\d{4}-\d{2}-\d{2})", text)
@@ -448,7 +670,11 @@ class SpParser:
                 self._feed_term(doc["glossary"], text)
                 continue
 
-            self._feed_content(content_target(), text, cur_section)
+            target = content_target()
+            self._feed_content(target, text, cur_section)
+            if alias and target and target[-1]["t"] == "clause" \
+                    and target[-1]["id"] != alias:
+                target[-1]["alias"] = alias
 
         self._meta_from_preamble("\n".join(preamble_text), meta)
         meta["slug"] = designation_to_slug(meta.get("designation", self.path.stem))
@@ -483,22 +709,78 @@ class SpParser:
         if glossary:
             glossary[-1]["def"] = (glossary[-1]["def"] + " " + text).strip()
 
+    # -- номер пункта, разорванный пробелами --------------------------------------
+    def _fix_lead_number(self, text: str, section_num: str) -> str:
+        """«7. 2 Транспортные…» → «7.2 Транспортные…», «6. 2 4 Модуль…» → «6.24 Модуль…».
+
+        Правим только номер, который принадлежит текущему разделу: так перечень
+        («2. 5 лет после…») и число в тексте остаются как есть. Склейку цифр
+        («2 4» → «24») разрешает только порядок: после 6.23 идёт 6.24.
+        """
+        m = SPACED_NUM_RE.match(text)
+        if m and m.group(2) == section_num:
+            joined = m.group(1) + ".".join(g for g in m.groups()[1:] if g)
+            if joined != m.group(0):
+                text = joined + text[m.end():]
+        d = SPLIT_DIGITS_RE.match(text)
+        last = self._last_clause
+        if d and d.group(2) == section_num and last is not None and len(last) == 2 \
+                and (int(section_num), int(d.group(3) + d.group(4))) == (last[0], last[1] + 1):
+            text = f"{d.group(1)}{section_num}.{d.group(3)}{d.group(4)}{text[d.end():]}"
+        return text
+
+    # -- пункт, приклеенный к концу предыдущего абзаца ----------------------------
+    def _split_inline_clauses(self, text: str, section_num: str) -> list[str]:
+        """«…грунтов. 11.33 Мероприятия…» → [«…грунтов.», «11.33 Мероприятия…»].
+
+        Docling иногда не отрывает номер пункта от предыдущего абзаца — пункт
+        остаётся без якоря, а в оглавлении раздела появляется дыра. Режем только
+        там, где номер продолжает нумерацию: сразу за последним пунктом раздела.
+        Ссылка в тексте («согласно 11.20. Затем…») под это условие не подходит.
+        """
+        lead = CLAUSE_RE.match(text)
+        last = self._last_clause
+        if lead and lead.group(1).split(".")[0] == section_num:
+            last = _num_key(lead.group(1))
+        cuts: list[int] = []
+        for m in INLINE_CLAUSE_RE.finditer(text):
+            cand = _num_key(m.group(1))
+            if str(cand[0]) == section_num and _is_next_clause(last, cand):
+                cuts.append(m.start())
+                last = cand
+        if not cuts:
+            return [text]
+        parts, prev = [], 0
+        for pos in cuts:
+            parts.append(text[prev:pos].strip())
+            prev = pos
+        parts.append(text[prev:].strip())
+        return [p for p in parts if p]
+
     # -- контент разделов ----------------------------------------------------------
     def _feed_content(self, target: list, text: str, cur_section: dict | None) -> None:
         # многострочный параграф может содержать пункт + продолжение
         text = re.sub(r"\s*\n\s*", " ", text)
+        if cur_section is not None:
+            parts = self._split_inline_clauses(text, cur_section["num"])
+            if len(parts) > 1:
+                for part in parts:
+                    self._feed_content(target, part, cur_section)
+                return
         cm = CLAUSE_RE.match(text)
         if cm and cur_section is not None \
                 and cm.group(1).split(".")[0] == cur_section["num"]:
             num, body = cm.group(1), cm.group(2)
             target.append({"t": "clause", "num": num,
                            "id": anchor_for_clause(num), "text": body.strip()})
+            self._last_clause = _num_key(num)
             return
         bm = BARE_NUM_RE.match(text)
         if bm and cur_section is not None \
                 and bm.group(1).split(".")[0] == cur_section["num"]:
             target.append({"t": "clause", "num": bm.group(1),
                            "id": anchor_for_clause(bm.group(1)), "text": ""})
+            self._last_clause = _num_key(bm.group(1))
             return
         lm = BULLET_RE.match(text)
         if lm or text.startswith("-"):
@@ -530,6 +812,22 @@ class SpParser:
                 last["text"] += " " + text
                 return
         target.append({"t": "para", "text": text})
+
+
+def _num_key(num: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in num.split("."))
+
+
+def _is_next_clause(last: tuple[int, ...] | None, cand: tuple[int, ...]) -> bool:
+    """Продолжает ли номер cand нумерацию после пункта last (None — пунктов ещё не было)."""
+    if last is None:
+        return cand[1:] in ((1,), (1, 1))
+    if cand[0] != last[0]:
+        return False
+    a, b = last[0], last[1]
+    nexts = {(a, b + 1), (a, b + 1, 1)}
+    nexts.add((a, b, last[2] + 1) if len(last) == 3 else (a, b, 1))
+    return cand in nexts
 
 
 _LETTER_TRANSLIT = {

@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from cleanup import clean_lines  # noqa: E402
 from formula_crops import load_sidecar, resolve_crops  # noqa: E402
-from parser import parse_file, designation_to_slug  # noqa: E402
+from parser import parse_file, designation_to_slug, name_from_stem  # noqa: E402
 from pdf_images import resolve_images  # noqa: E402
 from renderer import Renderer  # noqa: E402
 
@@ -49,17 +49,16 @@ def scan_corpus() -> dict:
     old = load_registry()
     registry: dict = {}
     for f in sorted((ROOT / "normative-md").glob("SP_*.md")):
-        m = re.match(r"SP_([\d.]+)_«(.+?)»?$", f.stem)
-        if not m:
+        # название — полное, из metadata.json: в имени файла оно обрезано
+        name = name_from_stem(f.stem)
+        if not name:
             continue
-        designation = "СП " + m.group(1)
-        inner = m.group(2).rstrip("»")
-        sm = re.match(r"(СНиП\s+\S+)\s+(.*)$", inner)
+        designation = name["designation"]
         entry = {
             "slug": designation_to_slug(designation),
             "file": f.name,
-            "title": (sm.group(2) if sm else inner).strip(),
-            "snip": sm.group(1) if sm else None,
+            "title": name["title"],
+            "snip": name.get("snip"),
             "published": False,
         }
         prev = old.get(designation)
