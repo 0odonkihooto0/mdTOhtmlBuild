@@ -11,6 +11,13 @@
   python tools/publish.py --dest C:\\komplid_marketing\\komplid-marketing --dry-run
   python tools/publish.py --dest C:\\komplid_marketing\\komplid-marketing
   python tools/publish.py --dest ... --only-registry   # только реестр (для разработки сайта)
+  python tools/publish.py --dest ... --keep-dates      # смена оформления: даты правки не трогать
+
+--keep-dates — для выката, в котором текст документов не менялся (шапка, стили,
+шрифты, разметка страницы). HTML копируется как обычно, но изменившиеся страницы
+не получают modifiedAt «сегодня»: дата правки уходит в sitemap как lastmod, и смена
+оформления у всех 349 страниц разом выглядела бы для поисковика как правка текста
+всего корпуса. Если в том же выкате есть и правка текста — флаг не ставить.
 
 Зеркалирование img/ удаляет осиротевшие файлы ТОЛЬКО внутри
 <dest>/public/normativ/img/ — остальной public не трогается.
@@ -146,6 +153,12 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only-registry", action="store_true",
                     help="обновить только content/normativ/registry.json")
+    ap.add_argument("--keep-dates", action="store_true",
+                    help="не ставить modifiedAt изменившимся страницам — для выката, "
+                         "где менялось только оформление (шапка, стили, шрифты), "
+                         "а текст документов прежний. Даты в реестре сайта и lastmod "
+                         "в sitemap остаются как были. Новые документы publishedAt "
+                         "получают как обычно")
     args = ap.parse_args()
 
     dest = Path(args.dest)
@@ -156,10 +169,14 @@ def main() -> None:
     # что изменилось, смотрим до копирования; при --only-registry HTML не трогаем,
     # поэтому и даты правки не ставим
     changed = set() if args.only_registry else changed_slugs(dest_dir)
-    registry = export_registry(dest, args.dry_run, changed)
+    # --keep-dates: страницы копируются, но дату правки не получают — изменилось
+    # оформление, а не текст документа
+    registry = export_registry(dest, args.dry_run,
+                               set() if args.keep_dates else changed)
     if args.only_registry:
         return
-    print(f"[i] изменившихся страниц: {len(changed)}")
+    note = " (даты правки не ставятся: --keep-dates)" if args.keep_dates else ""
+    print(f"[i] изменившихся страниц: {len(changed)}{note}")
     if not args.dry_run:
         dest_dir.mkdir(parents=True, exist_ok=True)
     n_html = sync_html(dest_dir, args.dry_run)
