@@ -69,6 +69,27 @@ class TestPage(unittest.TestCase):
             self.assertIn(f'<link rel="preload" href="/fonts/{name}.woff2" as="font" '
                           f'type="font/woff2" crossorigin>', html)
 
+    def test_launched_calls_lead_to_signup(self):
+        # флаг --launched: регистрация открыта, слов про ранний доступ на странице нет
+        Renderer.launched = True
+        try:
+            html = render()
+        finally:
+            Renderer.launched = False
+        # в стилях слова остаются в комментарии — смотрим только разметку страницы
+        body = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
+        self.assertNotIn("анний доступ", body)
+        self.assertNotIn("#ranniy-dostup", html)
+        for place in ("topbar", "footer"):
+            self.assertIn("https://app.komplid.ru/signup?utm_source=normativ&amp;utm_medium=organic"
+                          f"&amp;utm_campaign=sp-999-1325800-2099&amp;utm_content={place}", html)
+        self.assertIn(">Попробовать</a>", html)
+        self.assertEqual(html.count('<aside class="cta">'), 1)
+        # без флага — по-прежнему форма раннего доступа на главной сайта
+        html = render()
+        self.assertIn("#ranniy-dostup", html)
+        self.assertNotIn("app.komplid.ru/signup", html)
+
     def test_anchors_do_not_depend_on_design(self):
         html = render(OVERLAY)
         for anchor in ("sec-1", "sec-3", "p-3-1", "p-3-2"):

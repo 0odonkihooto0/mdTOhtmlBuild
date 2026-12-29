@@ -662,6 +662,21 @@ def waitlist_href(slug: str, place: str) -> str:
             f"&utm_campaign={slug}&utm_content={place}#ranniy-dostup")
 
 
+# День запуска (сборка с флагом build.py --launched). Регистрация открыта — кнопки зовут
+# не в ранний доступ, а попробовать, и ведут в приложение. Подписи и метки — как у кнопок
+# сайта после запуска (signupHref в src/lib/waitlist.ts репозитория сайта). По умолчанию
+# выключено: пока регистрация закрыта, ссылка в приложение вела бы в тупик.
+SIGNUP_BASE = "https://app.komplid.ru/signup"
+LAUNCHED_CTA_LABEL = "Попробовать бесплатно →"
+LAUNCHED_TOP_CTA_LABEL = "Попробовать"
+
+
+def signup_href(slug: str, place: str) -> str:
+    """Ссылка на регистрацию с меткой документа и места на странице (после запуска)."""
+    return (f"{SIGNUP_BASE}?utm_source=normativ&utm_medium=organic"
+            f"&utm_campaign={slug}&utm_content={place}")
+
+
 def metrika_snippet(counter_id: str) -> str:
     """Счётчик Яндекс.Метрики. Включается ТОЛЬКО флагом сборки --metrika-id.
 
@@ -695,6 +710,8 @@ SECTION_MENTION_RE = re.compile(r"(раздел[еауом]{0,2}\s+)(\d{1,2})(?!
 class Renderer:
     # Счётчик выключен, пока сборке явно не передан номер (см. metrika_snippet)
     metrika_id: str = ""
+    # Приложение запущено: кнопки ведут на регистрацию (см. signup_href). Флаг --launched.
+    launched: bool = False
 
     def __init__(self, doc: dict, overlay: dict | None = None,
                  registry: dict | None = None,
@@ -711,6 +728,7 @@ class Renderer:
         # Номер счётчика Метрики; пусто — счётчика на странице нет (значение по умолчанию).
         # Выставляется атрибутом класса из build.py по флагу --metrika-id.
         self.metrika_id = type(self).metrika_id
+        self.launched = type(self).launched
         self.appendix_letters = {a["letter"]: a["id"] for a in doc["appendices"]}
         self.section_nums = {s["num"]: s["id"] for s in doc["sections"]}
         self.biblio_ns = {b["n"] for b in doc["biblio"]}
@@ -1072,6 +1090,10 @@ class Renderer:
                 f"поиском и ссылкой на каждый пункт — {', '.join(parts)}.")
 
     # ── сборка страницы ───────────────────────────────────────────────────────
+    def _cta_href(self, place: str) -> str:
+        """Куда ведёт призыв: до запуска — форма раннего доступа на главной, после — регистрация."""
+        return signup_href(self.slug, place) if self.launched else waitlist_href(self.slug, place)
+
     def _topbar(self) -> str:
         """Шапка сайта. Скрипт страницы держится за id tocToggle, curSec и themeBtn."""
         # aria-current="true", а не "page": текущая страница — документ, а не сам хаб
@@ -1086,7 +1108,7 @@ class Renderer:
   <span class="spacer"></span>
   <span class="cursec" id="curSec"></span>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
-  <a class="topcta" href="{H.escape(waitlist_href(self.slug, 'topbar'))}">{TOP_CTA_LABEL}</a>
+  <a class="topcta" href="{H.escape(self._cta_href('topbar'))}">{LAUNCHED_TOP_CTA_LABEL if self.launched else TOP_CTA_LABEL}</a>
 </header>"""
 
     def render(self) -> str:
@@ -1212,7 +1234,7 @@ class Renderer:
 {self.render_biblio()}
 {self.render_faq()}
 {self.render_related()}
-{self._cta({"text": DEFAULT_CTA_TEXT, "href": waitlist_href(self.slug, "footer"), "label": DEFAULT_CTA_LABEL})}
+{self._cta({"text": DEFAULT_CTA_TEXT, "href": self._cta_href("footer"), "label": LAUNCHED_CTA_LABEL if self.launched else DEFAULT_CTA_LABEL})}
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
   материалы — <a href="https://komplid.ru/">{BRAND}</a>, система для строительной документации.</p>
