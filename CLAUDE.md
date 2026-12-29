@@ -13,7 +13,7 @@
 ## 1. Обязательная верификация после правок
 
 ```bash
-cd sp-builder && python -m unittest test_cleanup test_parser   # чистка и структура, зависимостей нет
+cd sp-builder && python -m unittest test_cleanup test_parser test_renderer   # чистка, структура, страница; зависимостей нет
 python sp-builder/build.py "<один документ>.md" -o sp-html-stage --verbose  # быстрая проверка
 python sp-builder/build.py --all -i normative-md -o sp-html                 # весь корпус, ~100 с
 ```
@@ -60,7 +60,9 @@ python sp-builder/build.py --all -i normative-md -o sp-html                 # в
 8. **Вырезки сопоставляются строго по порядку** (стаб №n ↔ элемент n сайдкара).
    При расхождении счётчиков весь тип уходит в плашки — «примерно те» картинки
    подставлять нельзя.
-9. **Никаких внешних ресурсов в HTML**: шрифты — системные стеки, CSS и JS инлайном.
+9. **Никаких сторонних ресурсов в HTML**: CSS и JS инлайном; шрифты — только со своего
+   домена, из `/fonts/` сайта komplid.ru (решение владельца 28.12.2026; файлы
+   — в `public/fonts/` репозитория сайта, описание — его `docs/fonts.md`, список — `_FONTS` в `renderer.py`).
 10. Комментарии в коде — на русском, по делу: почему так, а не что делает строка.
 
 ## 4. Публикация на сайт
@@ -68,10 +70,13 @@ python sp-builder/build.py --all -i normative-md -o sp-html                 # в
 ```bash
 python tools/publish.py --dest C:\komplid_marketing\komplid-marketing --dry-run
 python tools/publish.py --dest C:\komplid_marketing\komplid-marketing
+python tools/publish.py --dest C:\komplid_marketing\komplid-marketing --keep-dates  # только оформление
 ```
 
 Копирует изменившиеся HTML, зеркалит картинки, обновляет реестр, проверяет
-согласованность. В репозитории сайта ассеты коммитятся **отдельным коммитом**
+согласованность. Изменившиеся страницы получают в реестре `modifiedAt` (это `lastmod`
+в sitemap сайта); если менялось только оформление, а не текст норм, — публиковать
+с `--keep-dates`, чтобы даты не сдвинулись у всего корпуса (`docs/03-CORPUS-PIPELINE.md` §2). В репозитории сайта ассеты коммитятся **отдельным коммитом**
 от кода: раздел весит ~358 МБ.
 
 ## 5. Скиллы репозитория

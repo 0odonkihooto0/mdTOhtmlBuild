@@ -9,7 +9,7 @@ description: Пересобрать корпус СП в HTML и опублик�
 
 ## Шаги
 
-1. Тесты чистки: `cd sp-builder && python -m unittest test_cleanup`
+1. Тесты: `cd sp-builder && python -m unittest test_cleanup test_parser test_renderer`
 2. Пересборка (~100 с): `python sp-builder/build.py --all -i normative-md -o sp-html`
 3. **Сверка с прежним отчётом** — обязательна:
    - `fail` остался нулём;
@@ -19,7 +19,10 @@ description: Пересобрать корпус СП в HTML и опублик�
 4. Визуальная проверка 3 документов: `sp-48-13330-2019` (эталон с оверлеем),
    `sp-63-13330-2018` (344 формулы), `sp-54-13330-2022` (был битым целиком).
 5. Публикация: `python tools/publish.py --dest C:\komplid_marketing\komplid-marketing`
-   (сначала `--dry-run`, если правка рискованная).
+   (сначала `--dry-run`, если правка рискованная). Если менялось **только оформление**
+   (`renderer.py`: шапка, стили, шрифты), а текст норм тот же — добавить `--keep-dates`:
+   иначе все 349 страниц получат `modifiedAt` сегодня и сдвинут `lastmod` в sitemap.
+   После такого выката `git diff --stat content/normativ/registry.json` на сайте пуст.
 6. Коммит: в этом репозитории — корпус и код одним коммитом; **в репозитории сайта
    ассеты отдельным коммитом от кода** (~358 МБ).
 

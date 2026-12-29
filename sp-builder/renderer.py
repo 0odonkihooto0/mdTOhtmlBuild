@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """Рендерер: модель документа + оверлей → самодостаточный HTML (тема Komplid oklch).
 
-Ни одного внешнего запроса: системные шрифтовые стеки, весь CSS/JS инлайном
-(см. docs/00-STRATEGY-SEO-AEO-GEO.md, blindspot D-4).
+Ни одного стороннего запроса: весь CSS/JS инлайном (см. docs/00-STRATEGY-SEO-AEO-GEO.md,
+blindspot D-4). Шрифты с 28.12.2026 — со своего домена, из /fonts/ сайта komplid.ru
+(решение владельца; см. FONT_CSS ниже). Открытая с диска страница их не найдёт
+и покажется системным шрифтом — это ожидаемо.
 """
 from __future__ import annotations
 
@@ -228,6 +230,166 @@ figure.fig img,figure.formula img{cursor:zoom-in}
   .sec{break-inside:avoid-page}
   a{color:#000}
 }
+"""
+
+# ── Шрифты сайта со своего домена (решение владельца 28.12.2026) ──────────────
+# Те же три семейства, что на komplid.ru: Geologica — заголовки и слово «Комплид»,
+# Onest — текст, JetBrains Mono — номера пунктов и метки. Файлы лежат на сайте
+# в public/fonts/ (там же README: лицензия OFL, откуда взяты, как обновить).
+# Адрес — абсолютный от корня сайта: страница отдаётся с komplid.ru, сторонних
+# запросов нет. Каждый файл — вариативный woff2 на одно подмножество Google Fonts;
+# unicode-range оттуда же, поэтому браузер качает только файлы тех алфавитов,
+# символы которых есть на странице (обычно — кириллица и латиница).
+_FONT_SUBSETS = {
+    "cyrillic-ext": "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+    "cyrillic": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+    "latin-ext": ("U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, "
+                  "U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, "
+                  "U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"),
+    "latin": ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, "
+              "U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, "
+              "U+FEFF, U+FFFD"),
+}
+# (семейство в CSS, префикс файла, диапазон начертаний вариативного файла)
+_FONTS = (
+    ("Geologica", "geologica", "500 700"),
+    ("Onest", "onest", "400 600"),
+    ("JetBrains Mono", "jetbrains-mono", "500 600"),
+)
+FONT_URL = "/fonts/{}.woff2"
+# Предзагрузка — только того, что нужно первому экрану на любой странице:
+# кириллица текста и заголовка. Остальное браузер подтянет по unicode-range.
+FONT_PRELOAD = ("onest-cyrillic", "geologica-cyrillic")
+
+
+def _font_faces() -> str:
+    rules = []
+    for family, prefix, weight in _FONTS:
+        for subset, urange in _FONT_SUBSETS.items():
+            rules.append(
+                f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{weight};"
+                f"font-display:swap;src:url({FONT_URL.format(prefix + '-' + subset)}) "
+                f"format('woff2');unicode-range:{urange}}}")
+    return "\n" + "\n".join(rules) + "\n"
+
+
+FONT_CSS = _font_faces()
+
+# ── Оформление сайта, декабрь 2026 ───────────────────────────────────────────
+# Слой поверх базовой строки CSS: те же цвета, шрифты и размеры, что на главной
+# komplid.ru, и шапка сайта вместо строки-«хлебных крошек». Утверждён владельцем
+# 28.12.2026 по образцу на СП 48 и СП 20 (светлая и тёмная тема, 1440 и 390 px).
+# Базовые правила выше сознательно не переписаны: слой проверен именно поверх них,
+# поэтому правку оформления вносить сюда, а не в CSS. Разметка документа, якоря
+# пунктов и скрипты от слоя не зависят.
+CSS_SITE = FONT_CSS + r"""
+:root{
+  --font-ui:'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:'Geologica','Onest',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,Monaco,monospace;
+  --ink:oklch(0.2 0.008 255);--border:oklch(0.89 0.004 255);--muted:oklch(0.44 0.008 255);
+  --inset:oklch(0.96 0.003 85);--accent:oklch(0.72 0.16 62);--accent-soft:oklch(0.72 0.16 62/0.16);
+  --accent-ink:oklch(0.46 0.12 56);--mark:oklch(0.66 0.17 58);--top:66px;
+}
+html[data-theme="dark"]{
+  --bg:oklch(0.17 0.008 255);--ink:oklch(0.97 0.004 255);--card:oklch(0.2 0.008 255);
+  --border:oklch(0.28 0.008 255);--muted:oklch(0.74 0.007 255);--inset:oklch(0.16 0.008 255);
+  --accent:oklch(0.72 0.16 62);--accent-soft:oklch(0.72 0.16 62/0.18);--accent-ink:oklch(0.8 0.13 66);
+  --mark:oklch(0.76 0.16 66);
+}
+body{font-size:16.5px;line-height:1.65}
+
+/* Шапка — как на сайте: знак, открытые разделы, ранний доступ */
+.topbar{height:var(--top);gap:22px;padding:0 clamp(14px,3.3vw,48px)}
+.brand{flex:none;display:flex;align-items:center;gap:11px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand svg{display:block;fill:var(--mark)}
+.brand span{font:700 19px var(--font-display);letter-spacing:.005em;text-transform:uppercase}
+.sitenav{display:flex;gap:20px;font-size:14px;font-weight:500;white-space:nowrap}
+.sitenav a{padding:6px 0;color:var(--ink)}
+.sitenav a:hover{color:var(--accent-ink);text-decoration:none}
+.sitenav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
+.cursec{font-size:12.5px;color:var(--muted)}
+.iconbtn{width:36px;height:36px;border-radius:8px}
+.topcta{display:inline-flex;align-items:center;height:36px;padding:0 17px;border-radius:8px;
+  font-size:13.5px;color:#1a0f00}
+
+/* Оглавление и поиск */
+.layout{grid-template-columns:320px minmax(0,1fr);max-width:1360px}
+.toc{top:var(--top);max-height:calc(100vh - var(--top));padding:30px 22px 48px 32px;font-size:14px}
+.toc h3{font-size:12px;margin:20px 0 10px}
+.toc a{font-size:14px;padding:5px 9px 5px 3px}
+.toc ul.sub a{font-size:13.5px}
+.toc ul.sub ul.sub a{font-size:13px}
+.toc .num{font-size:12px}
+#search{height:44px;padding:0 13px;border-radius:9px;background:var(--inset);font-size:15px}
+#sres .hit{border-radius:8px;font-size:13.5px}
+#sres .hit .n{font-size:12px}
+#sres .more{font-size:13px}
+
+/* Заголовок документа */
+.main{padding:44px 60px 120px;max-width:900px}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted)}
+.eyebrow{font-size:12px}
+h1{margin-bottom:18px;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(30px,3.3vw,46px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.badge{padding:5px 11px;font-size:12.5px}
+.disclaimer{padding:12px 16px;border-radius:10px;font-size:14px}
+.tldr{padding:20px 24px;border-radius:12px;font-size:16px;box-shadow:none}
+.tldr .lbl{font-size:12px}
+.hl-chips a{padding:6px 13px;font-size:14px}
+details.docinfo,details.docinfo summary{font-size:14.5px}
+
+/* Текст документа */
+.sec,.sec>h2,.subsec,.subsec>h3,.clause,dl.glossary dt,ol.biblio li{scroll-margin-top:calc(var(--top) + 16px)}
+.sec>h2{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,2.2vw,30px);
+  line-height:1.15;letter-spacing:-.025em}
+.sec>h2 .num,.subsec>h3 .num{height:26px;font-size:12.5px}
+.subsec>h3{font-family:var(--font-display);font-weight:600;font-size:20px;letter-spacing:-.015em}
+h4.subhead{font-size:16px}
+.clause{padding-left:76px;font-size:16px}
+.clause .cnum{top:4px;font-size:12.5px}
+p.bp{font-size:16px}
+ul.cl{margin-left:96px;font-size:15.5px}
+figure.tbl table{font-size:14.5px}
+figure.tbl th{font-size:12px}
+dl.glossary dt{font-size:16px}
+dl.glossary dd{font-size:15.5px}
+dl.glossary dt .num,dl.glossary .src{font-size:12.5px}
+.std{font-size:13.5px}
+a.bibref{font-size:13px}
+ol.biblio{font-size:15px}
+ol.biblio .bibn{font-size:13px}
+
+/* Призыв — амбровый блок, как «Записали один раз, увидели все» на главной */
+.cta{gap:22px;padding:22px 26px;border:0;border-radius:14px;background:oklch(0.79 0.155 70);
+  color:#1a0f00;font-size:16.5px;font-weight:500;line-height:1.45}
+.cta a{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;
+  border-radius:9px;background:#1a0f00;color:#fff}
+.cta a:hover{background:oklch(0.32 0.05 60);text-decoration:none}
+.faq details{border-radius:12px;box-shadow:none}
+.faq summary{padding:16px 20px;font-size:16.5px}
+.faq .a{padding:0 20px 18px 42px;font-size:15.5px}
+.related a{padding:16px 18px;border-radius:12px;font-size:15px;box-shadow:none}
+.related .k{font-size:12px}
+footer.doc-foot{font-size:14px}
+
+@media (max-width:1100px){.cursec{display:none}}
+@media (max-width:960px){
+  .sitenav{display:none}
+  .topbar{gap:12px}
+  .toc{top:var(--top)}
+  .main{padding:28px 18px 90px}
+  .clause{padding-left:0}
+  ul.cl{margin-left:22px}
+  .cta{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .brand span{display:none}
+  /* длинная плашка на узком экране переносится как текст, а не колонками */
+  .badge{display:inline-block;border-radius:10px}
+}
+@media print{.brand,.sitenav,.back{display:none!important}}
 """
 
 # ── JS ────────────────────────────────────────────────────────────────────────
@@ -472,16 +634,47 @@ OG_IMAGE = f"{SITE_BASE}/normativ/opengraph-image"
 # у СП 48 (через оверлей), у остальных 322 документов — одна ссылка «Komplid» в подвале.
 # Заявление сверено с кодом приложения 11.12.2026; регистрация закрыта, поэтому
 # зовём в ранний доступ, а не «попробовать бесплатно».
+# С 28.12.2026 на странице ровно два призыва: кнопка в шапке и этот блок в конце
+# (решение владельца); вставки внутри текста не выводятся — см. render_sections.
 DEFAULT_CTA_TEXT = ("Ведёте исполнительную документацию? В «Комплид» акт скрытых работ "
                     "создаётся из записи общего журнала, а XML выгружается по схемам Минстроя.")
 DEFAULT_CTA_LABEL = "Получить ранний доступ →"
 TOP_CTA_LABEL = "Ранний доступ"
+
+# Шапка сайта (с 28.12.2026, вместо строки-«хлебных крошек»): знак со словом —
+# ссылка на главную, открытые без регистрации разделы, тема и ранний доступ.
+# Знак — тот же контур, что в шапке komplid.ru (design/landing-reference.html сайта);
+# цвет задаёт CSS (--mark), поэтому в тёмной теме он светлее, как на сайте.
+BRAND_MARK_PATH = ("M4.2 49.8A11 11 0 0 1 19.8 34.2L51 65.4Q76 40 107.2 9.2A4 4 0 0 1 "
+                   "112.8 14.8Q80 53 54.5 84.5Q41 86.6 38.2 83.8Z")
+# Разделы — как в шапке сайта; «Нормативы» отмечен текущим, страница документа — в нём.
+SITE_NAV = (
+    ("Нормативы", "/normativ"),
+    ("Калькуляторы", "/kalkulyator"),
+    ("Шаблоны", "/shablony"),
+    ("Блог", "/blog"),
+)
 
 
 def waitlist_href(slug: str, place: str) -> str:
     """Ссылка на форму раннего доступа с меткой документа и места на странице."""
     return (f"{SITE_BASE}/?utm_source=normativ&utm_medium=organic"
             f"&utm_campaign={slug}&utm_content={place}#ranniy-dostup")
+
+
+# День запуска (сборка с флагом build.py --launched). Регистрация открыта — кнопки зовут
+# не в ранний доступ, а попробовать, и ведут в приложение. Подписи и метки — как у кнопок
+# сайта после запуска (signupHref в src/lib/waitlist.ts репозитория сайта). По умолчанию
+# выключено: пока регистрация закрыта, ссылка в приложение вела бы в тупик.
+SIGNUP_BASE = "https://app.komplid.ru/signup"
+LAUNCHED_CTA_LABEL = "Попробовать бесплатно →"
+LAUNCHED_TOP_CTA_LABEL = "Попробовать"
+
+
+def signup_href(slug: str, place: str) -> str:
+    """Ссылка на регистрацию с меткой документа и места на странице (после запуска)."""
+    return (f"{SIGNUP_BASE}?utm_source=normativ&utm_medium=organic"
+            f"&utm_campaign={slug}&utm_content={place}")
 
 
 def metrika_snippet(counter_id: str) -> str:
@@ -517,6 +710,8 @@ SECTION_MENTION_RE = re.compile(r"(раздел[еауом]{0,2}\s+)(\d{1,2})(?!
 class Renderer:
     # Счётчик выключен, пока сборке явно не передан номер (см. metrika_snippet)
     metrika_id: str = ""
+    # Приложение запущено: кнопки ведут на регистрацию (см. signup_href). Флаг --launched.
+    launched: bool = False
 
     def __init__(self, doc: dict, overlay: dict | None = None,
                  registry: dict | None = None,
@@ -533,6 +728,7 @@ class Renderer:
         # Номер счётчика Метрики; пусто — счётчика на странице нет (значение по умолчанию).
         # Выставляется атрибутом класса из build.py по флагу --metrika-id.
         self.metrika_id = type(self).metrika_id
+        self.launched = type(self).launched
         self.appendix_letters = {a["letter"]: a["id"] for a in doc["appendices"]}
         self.section_nums = {s["num"]: s["id"] for s in doc["sections"]}
         self.biblio_ns = {b["n"] for b in doc["biblio"]}
@@ -713,8 +909,14 @@ class Renderer:
         return "".join(li)
 
     def render_sections(self) -> str:
+        # Призывы внутри текста (поле cta оверлея, вставка после раздела afterAnchor)
+        # не выводятся с 28.12.2026. Причина — решение владельца при переходе
+        # на оформление сайта: на странице остаётся один призыв в шапке («Ранний
+        # доступ») и один внизу (блок после документа), вставки посреди нормы
+        # их дублировали. Данные в оверлеях (сейчас — только у СП 48) сохранены:
+        # вернуть вставки — восстановить cta_map и два вызова _cta() здесь
+        # (см. историю git этого файла).
         out: list[str] = []
-        cta_map = {c["afterAnchor"]: c for c in self.ov.get("cta", [])}
         if self.doc["intro"]:
             out.append(f'<section class="sec" id="vvedenie" data-s data-n="Введение">'
                        f"<h2>Введение</h2>{self.render_blocks(self.doc['intro'])}</section>")
@@ -730,11 +932,7 @@ class Renderer:
                         f'<div class="subsec" id="{sub["id"]}">'
                         f'<h3><span class="num">{sub["num"]}</span>{H.escape(sub["title"])}</h3>'
                         f'{self.render_blocks(sub["blocks"])}</div>')
-                    if sub["id"] in cta_map:
-                        body.append(self._cta(cta_map[sub["id"]]))
             body.append("</section>")
-            if s["id"] in cta_map:
-                body.append(self._cta(cta_map[s["id"]]))
             out.append("".join(body))
         return "\n".join(out)
 
@@ -892,6 +1090,27 @@ class Renderer:
                 f"поиском и ссылкой на каждый пункт — {', '.join(parts)}.")
 
     # ── сборка страницы ───────────────────────────────────────────────────────
+    def _cta_href(self, place: str) -> str:
+        """Куда ведёт призыв: до запуска — форма раннего доступа на главной, после — регистрация."""
+        return signup_href(self.slug, place) if self.launched else waitlist_href(self.slug, place)
+
+    def _topbar(self) -> str:
+        """Шапка сайта. Скрипт страницы держится за id tocToggle, curSec и themeBtn."""
+        # aria-current="true", а не "page": текущая страница — документ, а не сам хаб
+        current = ' aria-current="true"'
+        nav = "".join(
+            f'<a href="{SITE_BASE}{path}"{current if path == "/normativ" else ""}>{label}</a>'
+            for label, path in SITE_NAV)
+        return f"""<header class="topbar">
+  <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
+  <a class="brand" href="{SITE_BASE}/" aria-label="{BRAND} — на главную"><svg viewBox="0 0 120 100" width="31" height="26" aria-hidden="true"><path d="{BRAND_MARK_PATH}"/></svg><span>{BRAND}</span></a>
+  <nav class="sitenav" aria-label="Открытые разделы">{nav}</nav>
+  <span class="spacer"></span>
+  <span class="cursec" id="curSec"></span>
+  <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
+  <a class="topcta" href="{H.escape(self._cta_href('topbar'))}">{LAUNCHED_TOP_CTA_LABEL if self.launched else TOP_CTA_LABEL}</a>
+</header>"""
+
     def render(self) -> str:
         meta = self.doc["meta"]
         ov = self.ov
@@ -972,24 +1191,22 @@ class Renderer:
         head_meta.append('<meta property="og:image:width" content="1200">')
         head_meta.append('<meta property="og:image:height" content="630">')
 
+        # шрифты первого экрана — до стилей, чтобы запрос ушёл раньше разбора CSS
+        head_meta.extend(
+            f'<link rel="preload" href="{FONT_URL.format(name)}" as="font" '
+            f'type="font/woff2" crossorigin>' for name in FONT_PRELOAD)
+
         return f"""<!doctype html>
 <html lang="ru" data-theme="light">
 <head>
 {chr(10).join(head_meta)}
 <script>{THEME_BOOT}</script>
 {self.json_ld()}
-<style>{CSS}</style>
+<style>{CSS}{CSS_SITE}</style>
 </head>
 <body>
 <div id="progress"></div>
-<header class="topbar">
-  <button class="iconbtn" id="tocToggle" aria-label="Оглавление">☰</button>
-  <nav class="crumbs"><a href="https://komplid.ru/">{BRAND}</a> · <a href="https://komplid.ru/normativ">Нормативные документы</a> · {H.escape(self.designation)}</nav>
-  <span class="spacer"></span>
-  <span class="cursec" id="curSec"></span>
-  <a class="topcta" href="{H.escape(waitlist_href(self.slug, 'topbar'))}">{TOP_CTA_LABEL}</a>
-  <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
-</header>
+{self._topbar()}
 <div class="layout">
 <nav class="toc" id="toc">
   <h3>Поиск по документу</h3>
@@ -1000,6 +1217,7 @@ class Renderer:
 </nav>
 <main class="main">
 <header class="doc-head" data-s data-n="{H.escape(self.designation)}">
+  <a class="back" href="{SITE_BASE}/normativ">← Все своды правил</a>
   <div class="eyebrow">Свод правил{(" · " + H.escape(meta["snip"])) if meta.get("snip") else ""}</div>
   <h1>{H.escape(self.designation)} «{H.escape(meta.get('title', ''))}»</h1>
   <div class="badges">{''.join(badges)}</div>
@@ -1016,7 +1234,7 @@ class Renderer:
 {self.render_biblio()}
 {self.render_faq()}
 {self.render_related()}
-{self._cta({"text": DEFAULT_CTA_TEXT, "href": waitlist_href(self.slug, "footer"), "label": DEFAULT_CTA_LABEL})}
+{self._cta({"text": DEFAULT_CTA_TEXT, "href": self._cta_href("footer"), "label": LAUNCHED_CTA_LABEL if self.launched else DEFAULT_CTA_LABEL})}
 <footer class="doc-foot">
   <p>Текст свода правил — © Минстрой России. Интерактивная вёрстка, навигация и справочные
   материалы — <a href="https://komplid.ru/">{BRAND}</a>, система для строительной документации.</p>
